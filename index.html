@@ -1,0 +1,2127 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Mein Deutsch-Häuschen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* =========================================================
+   Mein Deutsch-Häuschen – pastel & sticker
+   ========================================================= */
+:root{
+  --bg:#FFF8FC; --pink:#FFD6E5; --pink2:#FF8FB8; --peach:#FFE6D5; --butter:#FFF4BF; --mint:#D5F5E8; --mint2:#6FCFA9;
+  --sky:#D6EBFF; --sky2:#6FB2EE; --lav:#E6DCFF; --lav2:#8F78E0; --ink:#4A3F6B; --muted:#8E84AB; --line:#F0E4F6;
+  --shadow:0 8px 24px rgba(143,120,224,.14); --r:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Quicksand','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);line-height:1.5;
+  background:radial-gradient(circle at 12% 8%,#FFE3F0 0,transparent 38%),radial-gradient(circle at 92% 14%,#DDEEFF 0,transparent 36%),radial-gradient(circle at 80% 92%,#E9E0FF 0,transparent 34%),var(--bg);
+  background-attachment:fixed;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,h4{margin:.2em 0 .4em;line-height:1.2}
+h1{font-size:1.9rem}
+button,input,select,textarea{font:inherit;color:inherit}
+.muted{color:var(--muted);font-size:.92rem}
+.center{text-align:center}
+[hidden]{display:none!important}
+code{background:var(--lav);padding:1px 6px;border-radius:8px}
+
+/* stickers */
+.stk{display:inline-grid;place-items:center;width:2.1em;height:2.1em;font-size:1.3rem;background:#fff;border-radius:44% 56% 52% 48%;
+  box-shadow:0 0 0 3px #fff,0 5px 12px rgba(143,120,224,.22);transform:rotate(-7deg);flex:none}
+.stk.sm{font-size:1rem;width:1.9em;height:1.9em}
+.stk.big{font-size:2.6rem;margin:4px auto 8px}
+.deco span{position:fixed;font-size:2.2rem;opacity:.35;pointer-events:none;z-index:0;animation:bob 6s ease-in-out infinite}
+.deco span:nth-child(2n){animation-delay:-2s}.deco span:nth-child(3n){animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:3px dotted var(--pink)}
+.brand{font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand b{color:var(--pink2)}
+#nav{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+#nav button{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;min-height:44px}
+#nav button em{font-style:normal}
+#nav button.active{background:var(--pink);border-color:var(--pink2);box-shadow:0 4px 0 var(--pink2);transform:translateY(-2px)}
+.hud{display:flex;align-items:center;gap:8px}
+.pill{display:inline-block;background:var(--lav);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700}
+.pill.alt{background:var(--ink);color:#fff}
+.hud .pill{font-size:.95rem;padding:6px 12px}
+.pill.coin{background:var(--butter)}.pill.fire{background:var(--peach)}
+.lang{display:flex;background:var(--lav);border-radius:999px;padding:3px}
+.lang button{background:transparent;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700;min-height:36px}
+.lang button.on{background:#fff;box-shadow:0 2px 6px rgba(143,120,224,.3)}
+.gear{background:#fff;border:2px solid var(--line);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.1rem}
+
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:18px 16px 70px}
+.tab{display:none}.tab.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* cards */
+.card{position:relative;background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:18px;border:3px solid #fff}
+.card.tape::before{content:"";position:absolute;top:-10px;left:28px;width:76px;height:20px;background:rgba(255,214,229,.9);transform:rotate(-4deg);border-radius:4px}
+.card.tape.alt::before{background:rgba(214,235,255,.95);left:auto;right:30px;transform:rotate(3deg)}
+.card.tape.alt2::before{background:rgba(213,245,232,.95)}
+summary{cursor:pointer;font-weight:700}
+
+/* buttons / inputs */
+.btn{background:linear-gradient(180deg,#A892F0,var(--lav2));color:#fff;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;font-weight:700;box-shadow:0 4px 0 #7561C7;transition:.12s;min-height:44px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7561C7}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:#fff;color:var(--lav2);border:2px solid var(--lav);box-shadow:0 3px 0 var(--lav)}
+.btn.small{padding:7px 14px;font-size:.88rem;min-height:36px}
+.btn.wide{width:100%}
+.icon{background:var(--pink);border:0;border-radius:50%;width:48px;height:48px;cursor:pointer;font-size:1.3rem;flex:none}
+.icon.rec{background:#ff6b81;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+input,select,textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:11px 14px;background:#fff;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--pink);border-color:var(--pink2)}
+input[type=checkbox]{width:auto}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:700}
+label.check{flex-direction:row;align-items:center;gap:8px;font-weight:600}
+label.inl{flex-direction:row;align-items:center;gap:6px}label.inl select{width:auto}
+.form-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.form-row label{flex:1;min-width:160px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.btnrow.pad{padding:0 14px 12px}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chipbtn{background:#fff;border:2px solid var(--lav);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700;min-height:40px}
+.chipbtn.on{background:var(--lav);}
+.chipbtn:disabled{opacity:.4}
+
+/* home */
+.hello{margin-bottom:12px}
+.home-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+.housebox{border-radius:20px;overflow:hidden;border:3px solid var(--sky)}
+.house{display:block;width:100%;height:auto}
+.notice{display:flex;align-items:center;gap:12px;background:var(--butter);border-radius:20px;padding:12px 16px;margin-bottom:16px;box-shadow:var(--shadow);flex-wrap:wrap}
+.notice span:nth-child(2){flex:1;min-width:200px}
+.quest{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:10px 0;padding:10px;border-radius:18px;background:var(--bg)}
+.quest.ok{background:var(--mint)}
+.quest .cnt{font-weight:700}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:4px;flex:1}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink2),var(--lav2));border-radius:999px;transition:width .4s}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px;border-radius:20px;background:var(--bg);border:2px dashed var(--line)}
+.item.own{background:var(--mint);border-color:var(--mint2)}
+
+/* words */
+.wcard{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:640px;margin:0 auto 18px}
+.wdef{font-size:1.25rem;font-weight:700;margin:4px 0;max-width:520px}
+.wex{background:var(--sky);padding:8px 14px;border-radius:14px}
+.pattern{font-size:1.6rem;letter-spacing:.18em;font-weight:700;color:var(--lav2);min-height:2em;word-break:break-all}
+.wrow{display:flex;gap:10px;width:100%;max-width:520px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wright{font-size:1.4rem;font-weight:700;color:var(--mint2)}
+.wans{font-size:2rem;font-weight:700}
+.art{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;margin-right:6px;font-size:.9em}
+.art.der{background:var(--sky)}.art.die{background:var(--pink)}.art.das{background:var(--mint)}
+.ex{background:var(--bg);padding:10px 14px;border-radius:14px;max-width:520px}
+.ex i{display:block;font-style:normal;color:var(--muted)}
+.vi{color:var(--muted)}.vhide{display:none!important}
+.speak{background:var(--pink);border:0;border-radius:999px;padding:4px 12px;cursor:pointer;margin-left:6px;min-height:32px}
+.fbbox{border-radius:16px;padding:12px 14px;margin-top:12px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.fbbox.good{background:var(--mint)}.fbbox.bad{background:var(--peach)}
+.fbbox .btn{align-self:flex-start}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* quiz-style options (used by tests) */
+.q{font-size:1.15rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;font-weight:700;min-height:52px}
+.opt:hover{border-color:var(--pink2)}
+.opt.ok{background:var(--mint);border-color:var(--mint2)}
+.opt.no{background:var(--peach);border-color:#f0a58d}
+
+/* tests */
+.passage{background:var(--sky);border-radius:16px;padding:12px 14px;white-space:pre-wrap;margin-top:12px}
+.hist .hrow{display:grid;grid-template-columns:110px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.big-score{font-size:2rem;font-weight:700;color:var(--lav2)}.big-score small{color:var(--muted);font-size:1rem}
+.brow{display:flex;align-items:center;gap:10px;margin:8px 0}.brow span{flex:0 0 150px;font-size:.9rem}
+
+/* shadowing */
+.subtabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.sub{background:#fff;border:2px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:700;min-height:44px}
+.sub.active{background:var(--sky);border-color:var(--sky2)}
+.subpane{display:none}.subpane.active{display:block}
+.chat-layout{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+.chat-layout h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--lav2)}
+.persona{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);border:2px solid transparent;border-radius:18px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.persona .em{font-size:1.6rem}.persona small{display:block;color:var(--muted)}
+.persona.sel{border-color:var(--pink2);background:#fff}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0}
+.pill+.pill{margin-left:4px}
+.sline{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:12px;border-radius:18px;border:2px solid transparent;margin-bottom:8px;background:var(--bg)}
+.sline.now{border-color:var(--sky2);background:#fff}
+.sline.yourturn{border:2px dashed var(--pink2);background:#fff}
+.sline.recording{border-color:#ff6b81}
+.sline .n{font-weight:700;color:var(--lav2)}
+.sline .de{font-size:1.1rem;font-weight:700}
+.sline .de.blur{filter:blur(7px);cursor:pointer;transition:.2s}.sline .de.blur:hover{filter:none}
+.sline .turn{display:none;font-weight:700;margin-top:4px}.sline.yourturn .turn{display:block}
+.sline .fb audio{width:100%;margin:4px 0}
+.sbtn{display:flex;gap:6px;align-items:flex-start}
+.sbtn button,.mini{background:var(--pink);border:0;border-radius:12px;width:40px;height:40px;cursor:pointer}
+.mini{width:32px;height:32px;font-size:.85rem}
+.diff{margin:6px 0;line-height:1.9}
+.w-ok{background:var(--mint);padding:1px 6px;border-radius:8px}
+.w-miss{background:var(--peach);padding:0 6px;border-radius:8px;text-decoration:underline wavy #ff6b81}
+.video-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start;margin-top:18px}
+.vstage{aspect-ratio:16/9;background:var(--ink);border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff}
+.vstage .muted{color:#d8d0f0;padding:10px;text-align:center}
+.vstage iframe,.vstage video{width:100%;height:100%;border:0}.vstage audio{width:90%}
+.vctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.vlines{max-height:320px;overflow-y:auto}
+.vline{display:grid;grid-template-columns:44px 1fr auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;cursor:pointer}
+.vline:hover{background:var(--bg)}.vline.now{background:var(--butter)}
+.vline .ts{color:var(--lav2);font-weight:700;font-size:.85rem}
+.vrow2{display:flex;gap:6px;align-items:center;margin:4px 0}
+.chip{background:#fff;border:2px solid var(--lav);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.9rem;min-height:38px}
+.chip:hover{background:var(--lav)}
+.res{padding:10px 0;border-bottom:1px dashed var(--line)}.res a{font-weight:700;color:var(--lav2)}
+
+/* chat */
+.scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:10px}
+#scGrid h3{margin:16px 0 8px}
+.sccard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:3px solid #fff;border-radius:22px;padding:16px;cursor:pointer;background:var(--c,var(--peach));box-shadow:var(--shadow);transition:.15s;min-height:130px}
+.sccard:hover{transform:translateY(-4px) rotate(-.6deg)}
+.sccard small{color:var(--ink);opacity:.7}
+.brief{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.bline{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:16px;padding:10px 14px}
+.bline ul{margin:4px 0 0 18px;padding:0}
+.chatbox{display:flex;flex-direction:column;height:min(78vh,720px);padding:0;overflow:hidden}
+.chat-head{background:var(--lav);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.chat-head small{color:var(--muted)}
+.goalchips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:var(--butter)}
+.goalchip{background:#fff;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700}.goalchip.ok{background:var(--mint)}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msg{max-width:84%;padding:10px 14px;border-radius:20px;white-space:pre-wrap}
+.msg.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:6px;box-shadow:var(--shadow)}
+.msg.user{background:var(--pink);align-self:flex-end;border-bottom-right-radius:6px}
+.msg.fb{background:var(--butter);align-self:stretch;max-width:100%;font-size:.9rem;border-radius:16px}
+.msg.sys{align-self:center;color:var(--muted);font-size:.85rem;text-align:center}
+.hints{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px 0}
+.chat-input{display:flex;gap:8px;padding:12px 14px;align-items:center}
+.chat-input input{flex:1}
+
+/* settings */
+#voiceList .vrow{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;margin:8px 0}
+.prose li{margin:6px 0}
+
+/* feedback fx */
+.floaty{position:fixed;top:70px;right:80px;z-index:60;font-weight:700;font-size:1.4rem;background:var(--butter);border-radius:999px;padding:6px 16px;box-shadow:var(--shadow);animation:floatup 1.4s ease-out forwards;pointer-events:none}
+@keyframes floatup{to{transform:translateY(-40px);opacity:0}}
+.conf{position:fixed;bottom:25%;font-size:1.8rem;z-index:60;pointer-events:none;animation:conf 1.6s ease-out forwards}
+@keyframes conf{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),-260px) rotate(200deg) scale(1.1);opacity:0}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;transition:.3s;z-index:70;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%)}
+
+@media(max-width:900px){
+  .home-grid,.video-layout,.chat-layout{grid-template-columns:1fr}
+  .top{padding:8px 12px}.hud{margin-left:auto}
+  #nav{order:3;flex-basis:100%}
+  #nav button{flex:1;justify-content:center;padding:8px 8px}
+}
+@media(max-width:560px){
+  .opts,.grid2{grid-template-columns:1fr}
+  .brow span{flex-basis:110px}
+  #voiceList .vrow{grid-template-columns:1fr}
+  .vline{grid-template-columns:40px 1fr auto}
+}
+@media(max-width:1180px){.brand{font-size:0}.brand .stk{font-size:1rem}#nav{flex-wrap:nowrap}#nav button{padding:8px 12px}}
+
+</style>
+</head>
+<body>
+
+<div class="deco" aria-hidden="true"><span style="top:12%;left:3%">🌸</span><span style="top:30%;right:3%">⭐</span><span style="top:62%;left:2%">🍓</span><span style="top:80%;right:4%">🧸</span><span style="top:48%;right:1%">☁️</span><span style="top:90%;left:6%">🥨</span></div>
+
+<header class="top">
+  <div class="brand"><span class="stk sm">🏡</span> <b>Deutsch</b>-Häuschen</div>
+  <nav id="nav">
+    <button data-tab="home" class="active"><span>🏡</span><em data-i18n="nHome"></em></button>
+    <button data-tab="words"><span>✏️</span><em data-i18n="nWords"></em></button>
+    <button data-tab="shadow"><span>🎧</span><em data-i18n="nShadow"></em></button>
+    <button data-tab="chat"><span>💬</span><em data-i18n="nChat"></em></button>
+  </nav>
+  <div class="hud">
+    <span class="pill coin" title="Münzen">🪙 <b id="hudCoins">0</b></span>
+    <span class="pill fire" title="Serie">🔥 <b id="hudStreak">0</b></span>
+    <div class="lang" role="group" aria-label="Sprache / Ngôn ngữ"><button data-lang="de">DE</button><button data-lang="vi">VI</button></div>
+    <button class="gear" data-go="settings" data-i18n-title="setTitle" aria-label="Einstellungen">⚙️</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="tab-home" class="tab active">
+    <div class="hello"><div><h1 id="greet">Hallo!</h1><p class="muted" data-i18n="tagline2"></p></div></div>
+    <div id="notice" class="notice" hidden></div>
+    <div class="home-grid">
+      <div class="card tape">
+        <h2><span class="stk sm">🏡</span> <span data-i18n="houseTitle"></span></h2>
+        <div id="houseBox" class="housebox"></div>
+        <p class="muted center" id="houseCap"></p>
+      </div>
+      <div>
+        <div class="card tape alt">
+          <h2><span class="stk sm">📅</span> <span data-i18n="questsTitle"></span></h2>
+          <div id="questBox"></div>
+        </div>
+        <button class="btn ghost wide" data-go="test" data-i18n="miniTest"></button>
+      </div>
+    </div>
+    <div class="card tape alt2">
+      <h2><span class="stk sm">🛠️</span> <span data-i18n="shopTitle"></span></h2>
+      <div id="shopBox" class="shop"></div>
+    </div>
+  </section>
+
+  <!-- WORDS -->
+  <section id="tab-words" class="tab">
+    <div class="toolbar"><h2 style="margin:0"><span class="stk sm">✏️</span> <span data-i18n="wTitle"></span></h2><span class="muted" id="wLeft"></span></div>
+    <div id="wCats" class="chiprow"></div>
+    <div id="wBox"></div>
+    <details class="card">
+      <summary data-i18n="wAddTitle"></summary>
+      <form id="wAdd" class="grid2">
+        <input name="de" data-i18n-ph="phWord" required>
+        <select name="art"><option>der</option><option>die</option><option>das</option><option value="">–</option></select>
+        <input name="def" data-i18n-ph="phDef" required>
+        <input name="ex" data-i18n-ph="phEx2">
+        <input name="vi" data-i18n-ph="phVi2">
+        <input name="e" data-i18n-ph="phEmoji">
+        <button class="btn" type="submit" data-i18n="wAddBtn"></button>
+      </form>
+    </details>
+  </section>
+
+  <!-- TEST -->
+
+  <section id="tab-test" class="tab">
+    <div class="card" id="testSetup">
+      <button class="btn ghost small" data-go="home" data-i18n="tBackHome"></button>
+      <h2 data-i18n="testTitle"></h2>
+      <p class="muted" data-i18n="testIntro"></p>
+      <div class="form-row">
+        <label><span data-i18n="testLevel"></span>
+          <select id="tLevel"><option value="mix" data-i18n="lvlMix"></option><option value="B1">B1</option><option value="B2">B2</option></select>
+        </label>
+        <label><span data-i18n="testType"></span>
+          <select id="tType"><option value="gv" data-i18n="typeGV"></option><option value="read" data-i18n="typeRead"></option></select>
+        </label>
+        <button class="btn" id="tStart" data-i18n="start"></button>
+      </div>
+      <h3 data-i18n="hist" style="margin-top:20px"></h3>
+      <div id="tHistory"></div>
+    </div>
+    <div class="card" id="testRun" hidden></div>
+  </section>
+
+  <!-- SHADOWING -->
+
+  <section id="tab-shadow" class="tab">
+    <div class="subtabs">
+      <button class="sub active" data-sub="audio" data-i18n="shAudio"></button>
+      <button class="sub" data-sub="video" data-i18n="shVideo"></button>
+      <button class="sub" data-sub="res" data-i18n="shRes"></button>
+    </div>
+
+    <div id="sub-audio" class="subpane active">
+      <div class="chat-layout">
+        <aside class="card"><h3 data-i18n="shClips"></h3><div id="clipList"></div></aside>
+        <div class="card" id="clipPanel"></div>
+      </div>
+    </div>
+
+    <div id="sub-video" class="subpane">
+      <div class="card">
+        <h3 data-i18n="vdSource"></h3>
+        <div class="form-row">
+          <label><span data-i18n="vdYt"></span><input id="vdUrl" placeholder="https://www.youtube.com/watch?v=..."></label>
+          <button class="btn" id="vdLoadYt" data-i18n="vdLoad"></button>
+        </div>
+        <div class="form-row" style="margin-top:10px">
+          <label><span data-i18n="vdFile"></span><input id="vdFile" type="file" accept="video/*,audio/*"></label>
+        </div>
+      </div>
+      <div class="video-layout">
+        <div class="card">
+          <div id="vdStage" class="vstage"></div>
+          <div class="vctl">
+            <button class="btn ghost small" id="vdBack" data-i18n="vdBack"></button>
+            <button class="btn small" id="vdPlay" data-i18n="vdPlay"></button>
+            <button class="btn ghost small" id="vdFwd" data-i18n="vdFwd"></button>
+            <label class="inl"><span data-i18n="vdSpeed"></span>
+              <select id="vdRate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+            </label>
+          </div>
+          <div class="vctl">
+            <button class="btn ghost small" id="vdA" data-i18n="vdA"></button>
+            <button class="btn ghost small" id="vdB" data-i18n="vdB"></button>
+            <label class="check"><input type="checkbox" id="vdLoop"><span data-i18n="vdLoop"></span></label>
+            <button class="btn ghost small" id="vdClr" data-i18n="vdClr"></button>
+            <span class="muted" id="vdAB"></span>
+          </div>
+          <p class="muted" data-i18n="vdHint"></p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="vdTrans"></h3>
+          <textarea id="vdText" rows="6" data-i18n-ph="vdTransPh"></textarea>
+          <div class="form-row" style="margin:8px 0">
+            <button class="btn" id="vdApply" data-i18n="vdApply"></button>
+          </div>
+          <div id="vdLines" class="vlines"></div>
+          <div class="form-row" style="margin-top:12px">
+            <label><span data-i18n="vdName"></span><input id="vdName" data-i18n-ph="vdNamePh"></label>
+            <button class="btn ghost" id="vdSave" data-i18n="vdSave"></button>
+          </div>
+          <h4 data-i18n="vdSaved"></h4>
+          <div id="vdSavedList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sub-res" class="subpane">
+      <div class="card">
+        <p class="muted" data-i18n="resNote"></p>
+        <div id="resList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="tab-chat" class="tab">
+    <div id="chView0">
+      <h2 class="center"><span class="stk sm">💬</span> <span data-i18n="chTitle"></span></h2>
+      <div id="chKeyNote" class="notice" hidden><span class="stk">🔑</span><span data-i18n="chKeyNote"></span><button class="btn small" id="chKeyBtn" data-i18n="chToSettings"></button></div>
+      <div id="scGrid"></div>
+    </div>
+    <div id="chView1" hidden><div class="card tape" id="briefBox"></div></div>
+    <div id="chView2" hidden>
+      <div class="card chatbox">
+        <div id="chatHead" class="chat-head"></div>
+        <div id="chGoals" class="goalchips"></div>
+        <div id="chatLog" class="chat-log"></div>
+        <div id="hints" class="hints"></div>
+        <div class="chat-input">
+          <button class="icon" id="micBtn" data-i18n-title="micTitle">🎤</button>
+          <input id="chatText" data-i18n-ph="chPh" autocomplete="off">
+          <button class="btn" id="sendBtn" data-i18n="chSend"></button>
+        </div>
+        <div class="btnrow pad">
+          <button class="btn ghost small" id="chBack2" data-i18n="chBack"></button>
+          <button class="btn ghost small" id="chHelp" data-i18n="chHelp"></button>
+          <button class="btn small" id="chEnd" data-i18n="chEndBtn"></button>
+        </div>
+      </div>
+      <div id="chSummary" class="card tape alt" hidden></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tab">
+    <h2><span class="stk sm">⚙️</span> <span data-i18n="sTitle"></span></h2>
+    <div class="card">
+      <div class="form-row">
+        <label><span data-i18n="sProfile"></span><input id="pName"></label>
+        <button class="btn" id="pSave" data-i18n="save"></button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="sAiTitle"></h3>
+      <p class="muted" data-i18n="sAiText"></p>
+      <div class="form-row">
+        <label><span data-i18n="sKey"></span><input id="apiKey" type="password" placeholder="sk-ant-..."></label>
+        <label><span data-i18n="sModel"></span><input id="apiModel" value="claude-sonnet-5-5"></label>
+        <button class="btn" id="saveKey" data-i18n="sSave"></button>
+        <button class="btn ghost" id="clearKey" data-i18n="sClear"></button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="sVoiceTitle"></h3>
+      <p class="muted" data-i18n="sVoiceText"></p>
+      <div class="form-row"><label><span data-i18n="sRate"></span><input id="rateMul" type="range" min="0.6" max="1.4" step="0.05" value="1"></label></div>
+      <div id="voiceList"></div>
+      <h4 data-i18n="cloudTitle"></h4>
+      <p class="muted" data-i18n="cloudText"></p>
+      <div class="form-row">
+        <label><span data-i18n="cloudKey"></span><input id="okey" type="password" placeholder="sk-..."></label>
+        <label class="check"><input type="checkbox" id="cloudOn"><span data-i18n="cloudOn"></span></label>
+        <button class="btn" id="saveCloud" data-i18n="sSave"></button>
+      </div>
+    </div>
+    <details class="card"><summary data-i18n="sGuideTitle"></summary><div class="prose" id="guideBox"></div></details>
+    <div class="card"><button class="btn ghost" id="resetAll" data-i18n="sReset"></button></div>
+  </section>
+
+</main>
+
+<div id="toast"></div>
+<script>
+/* ---------- DỮ LIỆU TỪ VỰNG ----------
+   de: từ | art: der/die/das | pl: số nhiều | vi: nghĩa | e: emoji (hình)
+   cat: alltag/arbeit | def: giải thích bằng tiếng Đức đơn giản
+   use: cách dùng hằng ngày | ex/exVi: ví dụ + dịch                      */
+const VOCAB = [
+  // ===== ALLTAG =====
+  { de: 'Brötchen', art: 'das', pl: 'die Brötchen', vi: 'bánh mì nhỏ', e: '🥖', cat: 'alltag', def: 'Ein kleines Brot, das man zum Frühstück isst.', use: 'Mua ở tiệm bánh mỗi sáng. Miền Nam Đức gọi là "Semmel", Berlin gọi là "Schrippe".', ex: 'Ich hätte gern zwei Brötchen, bitte.', exVi: 'Cho tôi hai cái bánh mì nhỏ.' },
+  { de: 'Termin', art: 'der', pl: 'die Termine', vi: 'cuộc hẹn, lịch hẹn', e: '📅', cat: 'alltag', def: 'Eine feste Zeit für ein Treffen, z. B. beim Arzt.', use: 'Ở Đức hầu như việc gì cũng phải đặt Termin trước: bác sĩ, Bürgeramt, Ausländerbehörde.', ex: 'Ich möchte einen Termin vereinbaren.', exVi: 'Tôi muốn đặt một lịch hẹn.' },
+  { de: 'Wohnung', art: 'die', pl: 'die Wohnungen', vi: 'căn hộ', e: '🏠', cat: 'alltag', def: 'Mehrere Zimmer in einem Haus, in denen man wohnt.', use: 'Khi xem nhà hay nói chuyện với chủ nhà. Thường kèm: Zimmer, Balkon, Küche.', ex: 'Die Wohnung hat zwei Zimmer und einen Balkon.', exVi: 'Căn hộ có hai phòng và một ban công.' },
+  { de: 'Rechnung', art: 'die', pl: 'die Rechnungen', vi: 'hoá đơn', e: '🧾', cat: 'alltag', def: 'Ein Zettel, auf dem steht, wie viel man bezahlen muss.', use: 'Ở nhà hàng nói "Die Rechnung, bitte" hoặc "Zahlen, bitte". Cũng là hoá đơn điện nước, internet.', ex: 'Können wir bitte die Rechnung haben?', exVi: 'Cho chúng tôi xin hoá đơn được không?' },
+  { de: 'Fahrkarte', art: 'die', pl: 'die Fahrkarten', vi: 'vé tàu xe', e: '🎫', cat: 'alltag', def: 'Mit diesem Ticket darf man Bus oder Bahn fahren.', use: 'Phải mua và xác nhận vé TRƯỚC khi lên xe. Đi không vé bị phạt khoảng 60 €.', ex: 'Wo kann ich eine Fahrkarte kaufen?', exVi: 'Tôi có thể mua vé ở đâu?' },
+  { de: 'Apotheke', art: 'die', pl: 'die Apotheken', vi: 'hiệu thuốc', e: '💊', cat: 'alltag', def: 'Ein Geschäft, in dem man Medikamente bekommt.', use: 'Thuốc kê đơn lấy bằng Rezept. Cảm cúm thông thường cứ hỏi dược sĩ.', ex: 'Gibt es hier in der Nähe eine Apotheke?', exVi: 'Gần đây có hiệu thuốc nào không?' },
+  { de: 'Haltestelle', art: 'die', pl: 'die Haltestellen', vi: 'trạm dừng (bus/tàu điện)', e: '🚏', cat: 'alltag', def: 'Ein Ort, an dem Bus oder Straßenbahn anhalten.', use: 'Hỏi đường: "Wo ist die nächste Haltestelle?". Trên xe bus: "Nächste Haltestelle: ...".', ex: 'An der nächsten Haltestelle muss ich aussteigen.', exVi: 'Ở trạm sau tôi phải xuống xe.' },
+  { de: 'Miete', art: 'die', pl: 'die Mieten', vi: 'tiền thuê nhà', e: '💶', cat: 'alltag', def: 'Das Geld, das man jeden Monat für die Wohnung zahlt.', use: 'Kaltmiete = chưa gồm phí phụ; Warmmiete = đã gồm Nebenkosten (điện, nước, sưởi...).', ex: 'Die Miete kostet 750 Euro im Monat.', exVi: 'Tiền thuê nhà là 750 euro một tháng.' },
+  { de: 'Schlüssel', art: 'der', pl: 'die Schlüssel', vi: 'chìa khoá', e: '🔑', cat: 'alltag', def: 'Damit öffnet und schließt man eine Tür.', use: 'Mất chìa là chuyện hay gặp: báo ngay Vermieter/Hausverwaltung, có thể mất tiền thay khoá.', ex: 'Ich habe meinen Schlüssel verloren.', exVi: 'Tôi làm mất chìa khoá rồi.' },
+  { de: 'Paket', art: 'das', pl: 'die Pakete', vi: 'gói hàng, bưu kiện', e: '📦', cat: 'alltag', def: 'Etwas, das man mit der Post verschickt oder bekommt.', use: 'Nếu vắng nhà, shipper gửi nhờ hàng xóm hoặc để ở Postfiliale/Packstation.', ex: 'Ich möchte ein Paket abholen.', exVi: 'Tôi muốn nhận một gói hàng.' },
+  { de: 'Anmeldung', art: 'die', pl: 'die Anmeldungen', vi: 'đăng ký (cư trú, khoá học)', e: '📝', cat: 'alltag', def: 'Man sagt dem Amt: "Ich wohne jetzt hier."', use: 'Sau khi chuyển nhà phải làm Anmeldung ở Bürgeramt trong 14 ngày. Giấy tờ quan trọng cho mọi thứ khác.', ex: 'Für die Anmeldung brauche ich einen Termin beim Bürgeramt.', exVi: 'Để đăng ký cư trú tôi cần một lịch hẹn ở Bürgeramt.' },
+  { de: 'Verspätung', art: 'die', pl: 'die Verspätungen', vi: 'sự trễ giờ', e: '⏰', cat: 'alltag', def: 'Der Zug oder Bus kommt später als geplant.', use: 'Rất hay nghe loa ga: "Der Zug hat Verspätung". Cũng dùng khi báo mình đến trễ.', ex: 'Der Zug hat zehn Minuten Verspätung.', exVi: 'Tàu trễ mười phút.' },
+  { de: 'Nachbar', art: 'der', pl: 'die Nachbarn', vi: 'hàng xóm', e: '🏘️', cat: 'alltag', def: 'Eine Person, die neben dir wohnt.', use: 'Chào hỏi khi gặp ở cầu thang. Ban đêm sau 22h phải giữ yên lặng (Ruhezeit).', ex: 'Unsere Nachbarn sind sehr freundlich.', exVi: 'Hàng xóm của chúng tôi rất thân thiện.' },
+  { de: 'Wetter', art: 'das', pl: '(kein Plural)', vi: 'thời tiết', e: '⛅', cat: 'alltag', def: 'Regen, Sonne, Wind oder Schnee draußen.', use: 'Chủ đề small talk số 1 ở Đức. Mở đầu: "Schönes Wetter heute, oder?"', ex: 'Heute ist das Wetter richtig schön.', exVi: 'Hôm nay thời tiết thật đẹp.' },
+  { de: 'Krankenkasse', art: 'die', pl: 'die Krankenkassen', vi: 'bảo hiểm y tế', e: '🏥', cat: 'alltag', def: 'Eine Versicherung, die den Arzt und die Medizin bezahlt.', use: 'Ở Đức bắt buộc có. Đi khám phải mang Versichertenkarte (thẻ bảo hiểm).', ex: 'Meine Krankenkasse bezahlt die Behandlung.', exVi: 'Bảo hiểm y tế của tôi chi trả cho việc điều trị.' },
+
+  // ===== ARBEIT =====
+  { de: 'Bewerbung', art: 'die', pl: 'die Bewerbungen', vi: 'hồ sơ ứng tuyển', e: '📄', cat: 'arbeit', def: 'Alle Papiere, die man an eine Firma schickt, um einen Job zu bekommen.', use: 'Gồm Anschreiben (thư xin việc), Lebenslauf, Zeugnisse. Gửi qua email hoặc cổng của công ty.', ex: 'Ich schicke Ihnen meine Bewerbung per E-Mail.', exVi: 'Tôi gửi hồ sơ ứng tuyển cho Quý vị qua email.' },
+  { de: 'Lebenslauf', art: 'der', pl: 'die Lebensläufe', vi: 'CV, sơ yếu lý lịch', e: '📋', cat: 'arbeit', def: 'Ein Text über Ausbildung und Arbeit in der Vergangenheit.', use: 'CV Đức thường theo dạng bảng, mốc thời gian đảo ngược (mới nhất trước), 1–2 trang.', ex: 'Mein Lebenslauf ist im Anhang.', exVi: 'CV của tôi nằm trong file đính kèm.' },
+  { de: 'Vorstellungsgespräch', art: 'das', pl: 'die Vorstellungsgespräche', vi: 'buổi phỏng vấn', e: '🤝', cat: 'arbeit', def: 'Ein Gespräch, in dem die Firma einen Bewerber kennenlernt.', use: 'Đúng giờ là bắt buộc (đến sớm 5–10 phút). Bắt tay, nhìn vào mắt, xưng "Sie".', ex: 'Ich habe nächste Woche ein Vorstellungsgespräch.', exVi: 'Tuần sau tôi có một buổi phỏng vấn.' },
+  { de: 'Arbeitsvertrag', art: 'der', pl: 'die Arbeitsverträge', vi: 'hợp đồng lao động', e: '✍️', cat: 'arbeit', def: 'Ein Papier, in dem Lohn, Zeit und Regeln der Arbeit stehen.', use: 'Đọc kỹ: Gehalt, Arbeitszeit, Probezeit, Kündigungsfrist, Urlaubstage. Có thể xin thời gian xem trước.', ex: 'Bitte lesen Sie den Arbeitsvertrag genau.', exVi: 'Xin hãy đọc kỹ hợp đồng lao động.' },
+  { de: 'Gehalt', art: 'das', pl: 'die Gehälter', vi: 'lương (tháng)', e: '💰', cat: 'arbeit', def: 'Das Geld, das man jeden Monat von der Firma bekommt.', use: 'Phân biệt brutto (chưa trừ thuế/bảo hiểm) và netto (thực nhận). Thường nói lương brutto/năm hoặc tháng.', ex: 'Wie hoch ist das Gehalt für diese Stelle?', exVi: 'Mức lương cho vị trí này là bao nhiêu?' },
+  { de: 'Stelle', art: 'die', pl: 'die Stellen', vi: 'vị trí việc làm', e: '🔎', cat: 'arbeit', def: 'Ein freier Arbeitsplatz in einer Firma.', use: 'Tìm trên Stellenanzeige (tin tuyển dụng): StepStone, Indeed, Bundesagentur für Arbeit.', ex: 'Ich interessiere mich für die Stelle als Verkäufer.', exVi: 'Tôi quan tâm đến vị trí nhân viên bán hàng.' },
+  { de: 'Berufserfahrung', art: 'die', pl: '(meist kein Plural)', vi: 'kinh nghiệm làm việc', e: '🧠', cat: 'arbeit', def: 'Das, was man durch lange Arbeit im Beruf gelernt hat.', use: 'Câu hỏi phỏng vấn kinh điển: "Welche Berufserfahrung haben Sie?"', ex: 'Ich habe zwei Jahre Berufserfahrung in der Gastronomie.', exVi: 'Tôi có hai năm kinh nghiệm trong ngành nhà hàng khách sạn.' },
+  { de: 'Kündigung', art: 'die', pl: 'die Kündigungen', vi: 'việc thôi việc / chấm dứt hợp đồng', e: '✉️', cat: 'arbeit', def: 'Man sagt oder schreibt: "Ich höre bei der Firma auf."', use: 'Phải làm bằng văn bản. Có Kündigungsfrist (thời hạn báo trước), thường 4 tuần.', ex: 'Ich habe meine Kündigung geschrieben.', exVi: 'Tôi đã viết đơn xin thôi việc.' },
+  { de: 'Kollege', art: 'der', pl: 'die Kollegen', vi: 'đồng nghiệp', e: '👥', cat: 'arbeit', def: 'Eine Person, die in derselben Firma arbeitet wie du.', use: 'Nữ là "Kollegin". Ngày đầu đi làm hay được giới thiệu: "Das ist unser neuer Kollege."', ex: 'Meine Kollegen sind sehr hilfsbereit.', exVi: 'Các đồng nghiệp của tôi rất hay giúp đỡ.' },
+  { de: 'Probezeit', art: 'die', pl: 'die Probezeiten', vi: 'thời gian thử việc', e: '⏳', cat: 'arbeit', def: 'Die ersten Monate im Job, in denen man schnell kündigen kann.', use: 'Thường 3–6 tháng, thời hạn báo thôi việc ngắn hơn (khoảng 2 tuần).', ex: 'Die Probezeit dauert sechs Monate.', exVi: 'Thời gian thử việc kéo dài sáu tháng.' },
+  { de: 'Zeugnis', art: 'das', pl: 'die Zeugnisse', vi: 'bằng cấp, giấy chứng nhận, nhận xét', e: '🎓', cat: 'arbeit', def: 'Ein Papier über Noten oder Leistungen in Schule oder Job.', use: 'Cần cho hồ sơ: Schulzeugnis, Arbeitszeugnis (nhận xét của chủ cũ). Bằng nước ngoài cần Anerkennung.', ex: 'Ich bringe meine Zeugnisse zum Gespräch mit.', exVi: 'Tôi mang các bằng cấp theo đến buổi phỏng vấn.' },
+  { de: 'Überstunden', art: 'die', pl: '(nur Plural)', vi: 'giờ làm thêm', e: '🌙', cat: 'arbeit', def: 'Stunden, die man länger arbeitet als im Vertrag steht.', use: 'Hỏi: "Werden Überstunden bezahlt oder mit Freizeit ausgeglichen?"', ex: 'Machen Sie oft Überstunden?', exVi: 'Anh/chị có hay làm thêm giờ không?' },
+  { de: 'Urlaub', art: 'der', pl: 'die Urlaube', vi: 'nghỉ phép, kỳ nghỉ', e: '🏖️', cat: 'arbeit', def: 'Freie Tage, an denen man nicht arbeiten muss, aber Geld bekommt.', use: 'Thường 20–30 ngày/năm. Xin phép: "Ich möchte Urlaub beantragen."', ex: 'Ich möchte nächste Woche Urlaub nehmen.', exVi: 'Tuần sau tôi muốn nghỉ phép.' },
+  { de: 'Schicht', art: 'die', pl: 'die Schichten', vi: 'ca làm việc', e: '🔄', cat: 'arbeit', def: 'Die Arbeitszeit am Tag, z. B. früh, spät oder nachts.', use: 'Frühschicht (sáng), Spätschicht (chiều), Nachtschicht (đêm). Phổ biến ở bệnh viện, nhà máy, kho.', ex: 'Ich habe morgen Spätschicht.', exVi: 'Ngày mai tôi làm ca chiều.' },
+  { de: 'Teilzeit', art: 'die', pl: '(kein Plural)', vi: 'bán thời gian', e: '🕘', cat: 'arbeit', def: 'Man arbeitet weniger Stunden als normal.', use: 'Đối lập: Vollzeit (toàn thời gian). Trong tin tuyển dụng ghi "Teilzeit/Vollzeit (m/w/d)".', ex: 'Ich suche eine Stelle in Teilzeit.', exVi: 'Tôi đang tìm việc bán thời gian.' },
+  { de: 'Ausbildung', art: 'die', pl: 'die Ausbildungen', vi: 'đào tạo nghề', e: '🛠️', cat: 'arbeit', def: 'Man lernt einen Beruf im Betrieb und in der Berufsschule.', use: 'Hệ thống đào tạo nghề kép của Đức, có lương học nghề. Rất phổ biến với người nhập cư (điều dưỡng, cơ khí, nhà hàng...).', ex: 'Ich mache eine Ausbildung zur Pflegefachkraft.', exVi: 'Tôi đang học nghề điều dưỡng.' }
+];
+
+/* ---------- NHÂN VẬT / GIỌNG ---------- */
+const PERSONAS = [
+  { id: 'weber', name: 'Herr Weber', tag: 'Quản lý nhân sự · Hochdeutsch', emoji: '👔', gender: 'm', pitch: 0.95, rate: 0.95,
+    style: 'Hochdeutsch, höflich und formell (Sie), klar und deutlich' },
+  { id: 'huber', name: 'Frau Huber', tag: 'Phụ nữ Bayern, 45 tuổi', emoji: '🥨', gender: 'f', pitch: 1.05, rate: 0.95, preferLang: 'de-AT',
+    style: 'warmherzige Bayerin mit bayerischem Dialekt (Grüß Gott, Servus, a bisserl, gell, i, net, Semmel, Pfiat di, mei), aber für B1 noch verständlich' },
+  { id: 'opa', name: 'Opa Karl', tag: '78 tuổi · nói chậm', emoji: '👴', gender: 'm', pitch: 0.7, rate: 0.7,
+    style: 'ein 78-jähriger Mann, spricht langsam mit einfachen Sätzen, erzählt gern von früher, manchmal altmodische Wörter' },
+  { id: 'lena', name: 'Lena', tag: 'Bé gái 8 tuổi', emoji: '🧒', gender: 'f', pitch: 1.6, rate: 1.05,
+    style: 'ein 8-jähriges Mädchen, sehr kurze einfache Sätze, neugierig, stellt viele "Warum"-Fragen, duzt' },
+  { id: 'anna', name: 'Anna', tag: 'Cô gái Berlin, 25 · nói nhanh', emoji: '🎧', gender: 'f', pitch: 1.1, rate: 1.15,
+    style: 'eine junge Berlinerin, spricht schnell und locker mit Umgangssprache (krass, nee, ey, halt, voll, ne?), duzt' }
+];
+const DEFAULT_VOICE = { id: 'default', gender: 'f', pitch: 1, rate: 0.9 };
+
+/* ---------- TÌNH HUỐNG (chế độ offline) ---------- */
+const SCENARIOS = [
+  { id: 'baeckerei', group: 'Hằng ngày', title: '🥖 Mua bánh ở tiệm bánh', ai: 'Beim Bäcker: Die Lernenden kaufen Brot, Brötchen und Kuchen.',
+    steps: [
+      { bot: 'Guten Morgen! Was darf es sein?', hints: ['Ich hätte gern zwei Brötchen, bitte.', 'Haben Sie auch Vollkornbrot?'] },
+      { bot: 'Sehr gern. Möchten Sie sonst noch etwas?', hints: ['Ja, noch ein Stück Kuchen, bitte.', 'Nein, das ist alles, danke.'] },
+      { bot: 'Das macht vier Euro fünfzig. Zahlen Sie bar oder mit Karte?', hints: ['Mit Karte, bitte.', 'Bar, hier sind fünf Euro.'] },
+      { bot: 'Vielen Dank und einen schönen Tag noch!', hints: ['Danke, gleichfalls! Tschüss!'] }
+    ] },
+  { id: 'arzt', group: 'Hằng ngày', title: '🩺 Gọi điện đặt lịch khám', ai: 'Telefonat mit einer Arztpraxis: Die Lernenden wollen einen Termin vereinbaren.',
+    steps: [
+      { bot: 'Praxis Dr. Schneider, guten Tag. Wie kann ich Ihnen helfen?', hints: ['Guten Tag, ich möchte einen Termin vereinbaren.', 'Ich habe seit drei Tagen Fieber und Husten.'] },
+      { bot: 'Waren Sie schon einmal bei uns?', hints: ['Nein, ich bin neu hier.', 'Ja, im Sommer war ich schon einmal da.'] },
+      { bot: 'Wie wäre es am Donnerstag um zehn Uhr?', hints: ['Ja, das passt mir gut.', 'Leider kann ich da nicht. Haben Sie auch nachmittags Zeit?'] },
+      { bot: 'Gut. Bitte bringen Sie Ihre Versichertenkarte mit. Wie ist Ihr Name?', hints: ['Mein Name ist ... Soll ich das buchstabieren?'] },
+      { bot: 'Danke. Dann bis Donnerstag, auf Wiederhören!', hints: ['Danke, auf Wiederhören!'] }
+    ] },
+  { id: 'wohnung', group: 'Hằng ngày', title: '🏠 Xem nhà với chủ nhà', ai: 'Wohnungsbesichtigung: Die Person spricht mit dem Vermieter/der Vermieterin über eine Wohnung.',
+    steps: [
+      { bot: 'Hallo, schön, dass Sie da sind. Das ist die Wohnung. Wie gefällt sie Ihnen?', hints: ['Die Wohnung gefällt mir sehr gut.', 'Wie hoch ist die Miete?'] },
+      { bot: 'Die Kaltmiete beträgt 620 Euro, dazu kommen 150 Euro Nebenkosten. Haben Sie eine feste Arbeit?', hints: ['Ja, ich arbeite Vollzeit als ...', 'Ich suche gerade eine Stelle, aber ich habe Ersparnisse.'] },
+      { bot: 'Verstehe. Haben Sie Haustiere?', hints: ['Nein, ich habe keine Haustiere.', 'Ich habe eine Katze. Ist das in Ordnung?'] },
+      { bot: 'Gut. Wann könnten Sie einziehen?', hints: ['Ich könnte am ersten des nächsten Monats einziehen.', 'So schnell wie möglich.'] },
+      { bot: 'Ich melde mich in zwei Tagen bei Ihnen. Haben Sie noch Fragen?', hints: ['Ist die Küche eine Einbauküche?', 'Nein, vielen Dank für die Besichtigung.'] }
+    ] },
+  { id: 'smalltalk', group: 'Hằng ngày', title: '👋 Trò chuyện với hàng xóm', ai: 'Smalltalk im Treppenhaus mit einem Nachbarn / einer Nachbarin.',
+    steps: [
+      { bot: 'Hallo! Sind Sie neu hier im Haus?', hints: ['Ja, ich bin letzte Woche eingezogen.', 'Hallo! Ich wohne hier seit einem Jahr.'] },
+      { bot: 'Woher kommen Sie denn?', hints: ['Ich komme aus Vietnam.', 'Ursprünglich komme ich aus Hanoi.'] },
+      { bot: 'Und was machen Sie beruflich?', hints: ['Ich arbeite als ... / Ich suche gerade eine Stelle.', 'Ich mache eine Ausbildung.'] },
+      { bot: 'Wie gefällt Ihnen das Wetter hier in Deutschland?', hints: ['Es ist ein bisschen kalt, aber ich gewöhne mich daran.', 'Ich finde das Wetter sehr schön.'] },
+      { bot: 'Na dann, schönen Abend noch! Bis bald!', hints: ['Danke, Ihnen auch! Tschüss!'] }
+    ] },
+  { id: 'interview', group: 'Việc làm', title: '🤝 Phỏng vấn xin việc', ai: 'Vorstellungsgespräch bei einer deutschen Firma. Frage nacheinander: Vorstellung, Motivation, Erfahrung, Stärken/Schwächen, Gehaltsvorstellung, Fragen der Bewerberin/des Bewerbers.',
+    steps: [
+      { bot: 'Guten Tag, nehmen Sie bitte Platz. Erzählen Sie mir kurz etwas über sich.', hints: ['Ich heiße ... und komme aus Vietnam. Seit ... Jahren lebe ich in Deutschland.', 'Ich habe ... Jahre Erfahrung als ...'] },
+      { bot: 'Warum möchten Sie bei uns arbeiten?', hints: ['Ich interessiere mich sehr für diese Stelle, weil ...', 'Ihre Firma hat einen guten Ruf.'] },
+      { bot: 'Welche Berufserfahrung haben Sie in diesem Bereich?', hints: ['Ich habe zwei Jahre in der Gastronomie gearbeitet.', 'Ich habe noch wenig Erfahrung, aber ich lerne schnell.'] },
+      { bot: 'Was sind Ihre Stärken und Schwächen?', hints: ['Meine Stärke ist, dass ich zuverlässig und teamfähig bin.', 'Manchmal bin ich zu perfektionistisch.'] },
+      { bot: 'Wie sind Ihre Gehaltsvorstellungen?', hints: ['Ich stelle mir ein Gehalt von ... Euro brutto im Monat vor.', 'Das ist verhandelbar.'] },
+      { bot: 'Haben Sie noch Fragen an uns?', hints: ['Wie sieht ein typischer Arbeitstag aus?', 'Wann kann ich mit einer Antwort rechnen?'] }
+    ] },
+  { id: 'telefon', group: 'Việc làm', title: '📞 Gọi điện hỏi về tin tuyển dụng', ai: 'Telefonat mit der Personalabteilung wegen einer Stellenanzeige. Danach Einladung zum Vorstellungsgespräch.',
+    steps: [
+      { bot: 'Firma Müller, Personalabteilung, guten Tag. Was kann ich für Sie tun?', hints: ['Guten Tag, ich rufe wegen Ihrer Stellenanzeige an.', 'Ich möchte wissen, ob die Stelle noch frei ist.'] },
+      { bot: 'Ja, die Stelle ist noch frei. Haben Sie Ihre Bewerbung schon geschickt?', hints: ['Ja, ich habe sie gestern per E-Mail geschickt.', 'Noch nicht. An wen soll ich sie schicken?'] },
+      { bot: 'Gut. Können Sie nächste Woche zu einem Gespräch kommen? Dienstag oder Mittwoch?', hints: ['Dienstag passt mir gut.', 'Könnten Sie das bitte wiederholen? Ich habe es nicht ganz verstanden.'] },
+      { bot: 'Dann sehen wir uns am Dienstag um 14 Uhr. Bitte bringen Sie Ihre Zeugnisse mit.', hints: ['Alles klar, vielen Dank. Auf Wiederhören!'] }
+    ] }
+];
+
+
+/* =========================================================
+   content.js – nội dung bổ sung: giải thích tiếng Đức, bài test, clip shadowing
+   ========================================================= */
+
+/* Cách dùng thực tế bằng tiếng Đức (chế độ DE) */
+const USE_DE = {
+  'Brötchen': 'Man kauft sie morgens beim Bäcker. Im Süden sagt man „Semmel“, in Berlin „Schrippe“.',
+  'Termin': 'In Deutschland braucht man fast überall einen Termin: beim Arzt, im Bürgeramt, bei der Ausländerbehörde.',
+  'Wohnung': 'Bei der Besichtigung spricht man mit dem Vermieter über Zimmer, Balkon, Küche und Miete.',
+  'Rechnung': 'Im Restaurant sagt man: „Die Rechnung, bitte“ oder „Zahlen, bitte“. Auch Strom und Internet schicken eine Rechnung.',
+  'Fahrkarte': 'Man muss die Fahrkarte vor der Fahrt kaufen. Ohne Fahrkarte kostet es etwa 60 Euro Strafe.',
+  'Apotheke': 'Medikamente vom Arzt bekommt man mit einem Rezept. Bei kleinen Problemen kann man die Apothekerin fragen.',
+  'Haltestelle': 'Frage nach dem Weg: „Wo ist die nächste Haltestelle?“ Im Bus hört man: „Nächste Haltestelle: …“',
+  'Miete': 'Kaltmiete = ohne Nebenkosten. Warmmiete = mit Nebenkosten (Heizung, Wasser, Müll).',
+  'Schlüssel': 'Wenn man den Schlüssel verliert, muss man sofort den Vermieter informieren. Das kann teuer werden.',
+  'Paket': 'Ist niemand zu Hause, gibt der Bote das Paket oft den Nachbarn oder bringt es zur Postfiliale.',
+  'Anmeldung': 'Nach dem Umzug muss man sich innerhalb von 14 Tagen im Bürgeramt anmelden. Ohne Anmeldung geht vieles nicht.',
+  'Verspätung': 'Am Bahnhof hört man oft: „Der Zug hat Verspätung.“ Man sagt es auch, wenn man selbst später kommt.',
+  'Nachbar': 'Im Treppenhaus grüßt man freundlich. Nach 22 Uhr gilt in vielen Häusern Ruhezeit.',
+  'Wetter': 'Das Wetter ist das Smalltalk-Thema Nummer eins: „Schönes Wetter heute, oder?“',
+  'Krankenkasse': 'In Deutschland ist eine Krankenversicherung Pflicht. Beim Arzt zeigt man die Versichertenkarte.',
+  'Bewerbung': 'Eine Bewerbung besteht aus Anschreiben, Lebenslauf und Zeugnissen. Man schickt sie meist per E-Mail oder über ein Online-Portal.',
+  'Lebenslauf': 'Der Lebenslauf ist meist tabellarisch: Das Neueste steht oben. Er ist ein bis zwei Seiten lang.',
+  'Vorstellungsgespräch': 'Man kommt pünktlich (fünf bis zehn Minuten früher), gibt die Hand und sagt „Sie“.',
+  'Arbeitsvertrag': 'Im Vertrag stehen Gehalt, Arbeitszeit, Probezeit, Kündigungsfrist und Urlaubstage. Lies ihn genau!',
+  'Gehalt': 'Brutto = vor den Abzügen, netto = das, was man wirklich bekommt. Man nennt das Gehalt oft brutto pro Monat oder Jahr.',
+  'Stelle': 'Stellenanzeigen findet man bei StepStone, Indeed oder bei der Bundesagentur für Arbeit.',
+  'Berufserfahrung': 'Eine typische Frage im Interview: „Welche Berufserfahrung haben Sie?“',
+  'Kündigung': 'Eine Kündigung muss schriftlich sein. Es gibt eine Kündigungsfrist, oft vier Wochen.',
+  'Kollege': 'Die Frau heißt „Kollegin“. Am ersten Tag sagt der Chef: „Das ist unser neuer Kollege.“',
+  'Probezeit': 'Die Probezeit dauert meist drei bis sechs Monate. In dieser Zeit ist die Kündigungsfrist kurz.',
+  'Zeugnis': 'Für Bewerbungen braucht man Schulzeugnisse und Arbeitszeugnisse. Ausländische Abschlüsse müssen oft anerkannt werden.',
+  'Überstunden': 'Typische Frage: „Werden Überstunden bezahlt oder mit Freizeit ausgeglichen?“',
+  'Urlaub': 'Man hat meist 20 bis 30 Urlaubstage pro Jahr. Man sagt: „Ich möchte Urlaub beantragen.“',
+  'Schicht': 'Es gibt Frühschicht, Spätschicht und Nachtschicht, z. B. im Krankenhaus, in der Fabrik oder im Lager.',
+  'Teilzeit': 'Das Gegenteil ist Vollzeit. In Stellenanzeigen steht oft „Vollzeit/Teilzeit (m/w/d)“.',
+  'Ausbildung': 'Man lernt im Betrieb und in der Berufsschule und bekommt schon Geld. Beliebt: Pflege, Handwerk, Gastronomie.'
+};
+VOCAB.forEach(w => { w.useDe = USE_DE[w.de] || ''; });
+
+/* Tên/mô tả hai ngôn ngữ cho nhân vật và tình huống */
+const PERSONA_TAGS = {
+  weber: { de: 'Personalleiter · Hochdeutsch', vi: 'Quản lý nhân sự · Hochdeutsch' },
+  huber: { de: 'Bayerin, 45 Jahre', vi: 'Phụ nữ Bayern, 45 tuổi' },
+  opa:   { de: '78 Jahre · spricht langsam', vi: '78 tuổi · nói chậm' },
+  lena:  { de: 'Mädchen, 8 Jahre', vi: 'Bé gái 8 tuổi' },
+  anna:  { de: 'Berlinerin, 25 · spricht schnell', vi: 'Cô gái Berlin, 25 · nói nhanh' }
+};
+PERSONAS.forEach(p => { p.tag = PERSONA_TAGS[p.id]; });
+
+const SCEN_TITLES = {
+  baeckerei: { de: '🥖 Beim Bäcker einkaufen', vi: '🥖 Mua bánh ở tiệm bánh' },
+  arzt:      { de: '🩺 Arzttermin am Telefon', vi: '🩺 Gọi điện đặt lịch khám' },
+  wohnung:   { de: '🏠 Wohnungsbesichtigung', vi: '🏠 Xem nhà với chủ nhà' },
+  smalltalk: { de: '👋 Smalltalk mit dem Nachbarn', vi: '👋 Trò chuyện với hàng xóm' },
+  interview: { de: '🤝 Vorstellungsgespräch', vi: '🤝 Phỏng vấn xin việc' },
+  telefon:   { de: '📞 Anruf wegen Stellenanzeige', vi: '📞 Gọi điện hỏi về tin tuyển dụng' }
+};
+SCENARIOS.forEach(s => { s.title = SCEN_TITLES[s.id]; });
+
+/* =========================================================
+   BÀI TEST B1–B2
+   q: câu hỏi | o: đáp án (o[a] là đúng, sẽ được xáo trộn khi làm bài)
+   ========================================================= */
+const TESTS = [
+  // ---------- B1 ----------
+  { lvl: 'B1', cat: 'gram', q: 'Wenn ich mehr Zeit ___, würde ich öfter Sport machen.', o: ['hätte', 'habe', 'hatte', 'haben'], a: 0,
+    de: 'Irreale Bedingung: wenn + Konjunktiv II („hätte“).', vi: 'Điều kiện không có thật: wenn + Konjunktiv II („hätte“).' },
+  { lvl: 'B1', cat: 'gram', q: 'Ich warte ___ den Bus.', o: ['auf', 'für', 'an', 'bei'], a: 0,
+    de: 'warten + auf + Akkusativ.', vi: 'warten + auf + Akkusativ.' },
+  { lvl: 'B1', cat: 'gram', q: 'Das ist der Mann, ___ ich gestern getroffen habe.', o: ['den', 'der', 'dem', 'das'], a: 0,
+    de: 'Relativpronomen, maskulin, Akkusativ (ich habe ihn getroffen): „den“.', vi: 'Đại từ quan hệ, giống đực, Akkusativ: „den“.' },
+  { lvl: 'B1', cat: 'gram', q: 'Ich weiß nicht, ___ er heute kommt.', o: ['ob', 'dass', 'wenn', 'weil'], a: 0,
+    de: 'Indirekte Ja/Nein-Frage: „ob“.', vi: 'Câu hỏi gián tiếp dạng có/không: „ob“.' },
+  { lvl: 'B1', cat: 'gram', q: 'Ich bin müde, ___ ich gestern erst um zwei Uhr ins Bett gegangen bin.', o: ['weil', 'deshalb', 'trotzdem', 'sondern'], a: 0,
+    de: '„weil“ leitet einen Nebensatz ein (Verb am Ende).', vi: '„weil“ mở đầu mệnh đề phụ (động từ ở cuối câu).' },
+  { lvl: 'B1', cat: 'gram', q: 'Ich habe einen ___ Job gefunden.', o: ['neuen', 'neue', 'neuer', 'neues'], a: 0,
+    de: 'Akkusativ maskulin nach „einen“: Adjektiv + -en.', vi: 'Akkusativ giống đực sau „einen“: tính từ + -en.' },
+  { lvl: 'B1', cat: 'gram', q: 'Am Wochenende ___ ich nach Hamburg gefahren.', o: ['bin', 'habe', 'war', 'wurde'], a: 0,
+    de: 'Verben der Bewegung (fahren) bilden das Perfekt mit „sein“.', vi: 'Động từ chuyển động (fahren) chia Perfekt với „sein“.' },
+  { lvl: 'B1', cat: 'gram', q: 'Ich interessiere mich ___ Technik.', o: ['für', 'an', 'auf', 'über'], a: 0,
+    de: 'sich interessieren für + Akkusativ.', vi: 'sich interessieren für + Akkusativ.' },
+  { lvl: 'B1', cat: 'gram', q: 'Das Auto ___ gestern repariert.', o: ['wurde', 'hat', 'ist', 'wird'], a: 0,
+    de: 'Passiv Präteritum: wurde + Partizip II.', vi: 'Passiv quá khứ: wurde + Partizip II.' },
+  { lvl: 'B1', cat: 'gram', q: 'Das Bild hängt an ___ Wand.', o: ['der', 'die', 'den', 'das'], a: 0,
+    de: 'Wechselpräposition + Wo? → Dativ: „an der Wand“.', vi: 'Giới từ hai cách + hỏi Wo? → Dativ: „an der Wand“.' },
+  { lvl: 'B1', cat: 'gram', q: 'Du ___ hier nicht rauchen. Das ist verboten.', o: ['darfst', 'musst', 'willst', 'magst'], a: 0,
+    de: '„nicht dürfen“ drückt ein Verbot aus.', vi: '„nicht dürfen“ diễn tả sự cấm đoán.' },
+  { lvl: 'B1', cat: 'gram', q: 'Hiermit ___ ich mich um die Stelle als Verkäufer.', o: ['bewerbe', 'bewerben', 'bewirbt', 'beworben'], a: 0,
+    de: 'sich bewerben um: „ich bewerbe mich“. Typisch für ein Anschreiben.', vi: 'sich bewerben um: „ich bewerbe mich“. Hay dùng trong thư xin việc.' },
+  { lvl: 'B1', cat: 'vocab', q: 'Wenn man nicht mehr bei einer Firma arbeiten will, schreibt man eine ___.', o: ['Kündigung', 'Bewerbung', 'Rechnung', 'Anmeldung'], a: 0,
+    de: 'Kündigung = Man beendet den Arbeitsvertrag.', vi: 'Kündigung = chấm dứt hợp đồng lao động.' },
+  { lvl: 'B1', cat: 'vocab', q: 'Ich möchte einen ___ beim Arzt vereinbaren.', o: ['Termin', 'Schlüssel', 'Paket', 'Wetter'], a: 0,
+    de: 'einen Termin vereinbaren = einen Zeitpunkt für ein Treffen festlegen.', vi: 'einen Termin vereinbaren = hẹn lịch.' },
+  { lvl: 'B1', cat: 'vocab', q: 'Mit der Bewerbung schickt man den Lebenslauf und das ___.', o: ['Anschreiben', 'Gehalt', 'Urlaub', 'Schicht'], a: 0,
+    de: 'Das Anschreiben ist der Brief, in dem man erklärt, warum man die Stelle möchte.', vi: 'Anschreiben = thư xin việc (giải thích vì sao bạn muốn vị trí này).' },
+  { lvl: 'B1', cat: 'vocab', q: 'Das Gegenteil von „Vollzeit“ ist ___.', o: ['Teilzeit', 'Nachtschicht', 'Probezeit', 'Überstunden'], a: 0,
+    de: 'Teilzeit = weniger Stunden als normal arbeiten.', vi: 'Teilzeit = làm bán thời gian.' },
+
+  // ---------- B2 ----------
+  { lvl: 'B2', cat: 'gram', q: 'Wenn ich das gewusst ___, wäre ich nicht gekommen.', o: ['hätte', 'hatte', 'habe', 'wäre'], a: 0,
+    de: 'Irreale Bedingung in der Vergangenheit: hätte + Partizip II.', vi: 'Điều kiện không có thật trong quá khứ: hätte + Partizip II.' },
+  { lvl: 'B2', cat: 'gram', q: 'Das ist das Projekt, an ___ ich seit Monaten arbeite.', o: ['dem', 'das', 'den', 'der'], a: 0,
+    de: 'arbeiten an + Dativ. Relativpronomen neutral im Dativ: „dem“.', vi: 'arbeiten an + Dativ. Đại từ quan hệ giống trung, Dativ: „dem“.' },
+  { lvl: 'B2', cat: 'gram', q: 'Wegen ___ Krankheit konnte er nicht kommen.', o: ['seiner', 'seine', 'sein', 'seinem'], a: 0,
+    de: '„wegen“ + Genitiv. „Krankheit“ ist feminin → „seiner Krankheit“.', vi: '„wegen“ + Genitiv. „Krankheit“ giống cái → „seiner Krankheit“.' },
+  { lvl: 'B2', cat: 'gram', q: 'Die Rechnung muss bis Freitag bezahlt ___.', o: ['werden', 'worden', 'wird', 'geworden'], a: 0,
+    de: 'Passiv mit Modalverb: muss + Partizip II + werden.', vi: 'Passiv với động từ khuyết thiếu: muss + Partizip II + werden.' },
+  { lvl: 'B2', cat: 'gram', q: 'Die ___ Kinder spielen im Garten.', o: ['lachenden', 'gelachten', 'lachend', 'lachen'], a: 0,
+    de: 'Partizip I als Adjektiv: lachend + Endung -en.', vi: 'Partizip I làm tính từ: lachend + đuôi -en.' },
+  { lvl: 'B2', cat: 'gram', q: '___ er viel gelernt hat, hat er die Prüfung nicht bestanden.', o: ['Obwohl', 'Weil', 'Damit', 'Sodass'], a: 0,
+    de: '„Obwohl“ drückt einen Widerspruch aus.', vi: '„Obwohl“ diễn tả sự đối lập (mặc dù).' },
+  { lvl: 'B2', cat: 'gram', q: 'Er tut so, ___ er alles verstehen würde.', o: ['als ob', 'weil', 'sodass', 'obwohl'], a: 0,
+    de: '„als ob“ + Konjunktiv II: Vergleich mit einer unwirklichen Situation.', vi: '„als ob“ + Konjunktiv II: so sánh với tình huống không có thật.' },
+  { lvl: 'B2', cat: 'gram', q: '___ mehr ich übe, desto besser spreche ich.', o: ['Je', 'Wenn', 'Als', 'Da'], a: 0,
+    de: 'Doppelkonjunktion: je … desto …', vi: 'Cặp liên từ: je … desto … (càng … càng …).' },
+  { lvl: 'B2', cat: 'gram', q: 'Ich freue mich ___ deinen Besuch nächste Woche.', o: ['auf', 'über', 'für', 'an'], a: 0,
+    de: 'sich freuen auf + Akkusativ (Zukunft); sich freuen über (Gegenwart/Vergangenheit).', vi: 'sich freuen auf (tương lai); sich freuen über (hiện tại/quá khứ).' },
+  { lvl: 'B2', cat: 'gram', q: 'Der Vertrag ___ von beiden Seiten unterschrieben worden.', o: ['ist', 'wird', 'hat', 'wurde'], a: 0,
+    de: 'Passiv Perfekt: ist + Partizip II + worden.', vi: 'Passiv Perfekt: ist + Partizip II + worden.' },
+  { lvl: 'B2', cat: 'gram', q: 'Sie hat mir geraten, einen Deutschkurs ___.', o: ['zu besuchen', 'besuchen', 'zu besucht', 'besucht'], a: 0,
+    de: 'raten + Infinitiv mit „zu“.', vi: 'raten + Infinitiv có „zu“.' },
+  { lvl: 'B2', cat: 'vocab', q: 'Was bedeutet „etwas in Betracht ziehen“?', o: ['etwas als Möglichkeit überlegen', 'etwas verbieten', 'etwas vergessen', 'etwas bezahlen'], a: 0,
+    de: 'In Betracht ziehen = über eine Möglichkeit nachdenken.', vi: 'In Betracht ziehen = cân nhắc một khả năng.' },
+  { lvl: 'B2', cat: 'vocab', q: 'Eine Firma, die neue Mitarbeiter ___, sucht Personal für offene Stellen.', o: ['einstellt', 'entlässt', 'kündigt', 'beantragt'], a: 0,
+    de: 'jemanden einstellen = jemanden anstellen, ihm einen Job geben.', vi: 'jemanden einstellen = tuyển dụng ai đó.' },
+  { lvl: 'B2', cat: 'vocab', q: 'Ein „befristeter“ Vertrag ...', o: ['endet zu einem festen Datum', 'gilt für immer', 'ist besonders teuer', 'muss man nicht lesen'], a: 0,
+    de: 'befristet = nur für eine bestimmte Zeit gültig.', vi: 'befristet = có thời hạn nhất định.' }
+];
+
+const READ = [
+  { lvl: 'B1', title: 'E-Mail: Einladung',
+    text: 'Liebe Frau Meier,\n\nvielen Dank für Ihre Bewerbung. Wir möchten Sie gern zu einem Vorstellungsgespräch einladen. Es findet am Dienstag, den 1. Dezember, um 14 Uhr in unserem Büro in der Hauptstraße 12 statt. Bitte bringen Sie Ihre Zeugnisse mit. Falls der Termin nicht passt, rufen Sie uns bitte bis Freitag an.\n\nMit freundlichen Grüßen\nThomas Berger',
+    qs: [
+      { q: 'Was soll Frau Meier zum Gespräch mitbringen?', o: ['ihre Zeugnisse', 'ihren Pass', 'ein Foto', 'eine Rechnung'], a: 0, de: 'Im Text: „Bitte bringen Sie Ihre Zeugnisse mit.“', vi: 'Trong văn bản: „Bitte bringen Sie Ihre Zeugnisse mit.“' },
+      { q: 'Bis wann soll sie anrufen, wenn der Termin nicht passt?', o: ['bis Freitag', 'bis Dienstag', 'bis 14 Uhr', 'bis Dezember'], a: 0, de: 'Im Text: „… rufen Sie uns bitte bis Freitag an.“', vi: 'Trong văn bản: „… bis Freitag an.“' },
+      { q: 'Wo findet das Gespräch statt?', o: ['im Büro in der Hauptstraße', 'online', 'bei Frau Meier zu Hause', 'in einem Café'], a: 0, de: 'Im Text: „in unserem Büro in der Hauptstraße 12“.', vi: 'Trong văn bản: „in unserem Büro in der Hauptstraße 12“.' }
+    ] },
+  { lvl: 'B1', title: 'Wohnungsanzeige',
+    text: '2-Zimmer-Wohnung, 55 m², 3. Stock mit Balkon. Kaltmiete: 620 €, Nebenkosten: 150 €. Kaution: zwei Monatsmieten. Frei ab 1. Januar. Haustiere nur nach Absprache. Besichtigung am Samstag um 11 Uhr. Bitte melden Sie sich vorher telefonisch an.',
+    qs: [
+      { q: 'Wie hoch ist die Warmmiete (Kaltmiete + Nebenkosten)?', o: ['770 €', '620 €', '150 €', '1.240 €'], a: 0, de: '620 € + 150 € = 770 €.', vi: '620 € + 150 € = 770 €.' },
+      { q: 'Was gilt für Haustiere?', o: ['Man muss vorher fragen.', 'Sie sind verboten.', 'Sie sind ohne Frage erlaubt.', 'Sie kosten extra Miete.'], a: 0, de: '„nach Absprache“ = man muss vorher mit dem Vermieter sprechen.', vi: '„nach Absprache“ = phải trao đổi/hỏi chủ nhà trước.' },
+      { q: 'Was muss man vor der Besichtigung tun?', o: ['telefonisch anmelden', 'die Kaution zahlen', 'einen Vertrag unterschreiben', 'ein Foto schicken'], a: 0, de: 'Im Text: „Bitte melden Sie sich vorher telefonisch an.“', vi: 'Trong văn bản: phải đăng ký trước qua điện thoại.' }
+    ] },
+  { lvl: 'B2', title: 'Homeoffice – Fluch oder Segen?',
+    text: 'Immer mehr Firmen bieten ihren Mitarbeitenden die Möglichkeit, von zu Hause aus zu arbeiten. Viele schätzen die gewonnene Zeit, weil der Arbeitsweg wegfällt. Kritiker warnen jedoch, dass die Grenze zwischen Arbeit und Privatleben verschwimmt und der Kontakt zu den Kollegen leidet. In vielen Umfragen wünschen sich die meisten Beschäftigten eine Mischform: zwei bis drei Tage im Büro, die übrige Zeit zu Hause.',
+    qs: [
+      { q: 'Welchen Vorteil nennt der Text?', o: ['Man spart den Arbeitsweg.', 'Man verdient mehr Geld.', 'Man hat mehr Urlaub.', 'Man braucht keinen Computer.'], a: 0, de: '„weil der Arbeitsweg wegfällt“ = man muss nicht mehr zur Arbeit fahren.', vi: '„weil der Arbeitsweg wegfällt“ = không còn phải đi đến chỗ làm.' },
+      { q: 'Was kritisieren die Kritiker?', o: ['Arbeit und Privatleben vermischen sich.', 'Die Arbeit ist zu einfach.', 'Die Firmen zahlen zu wenig.', 'Es gibt zu viele Kollegen.'], a: 0, de: '„die Grenze … verschwimmt“ = Arbeit und Freizeit sind nicht mehr klar getrennt.', vi: '„die Grenze … verschwimmt“ = ranh giới giữa công việc và đời tư bị mờ.' },
+      { q: 'Was wünschen sich die meisten Beschäftigten?', o: ['eine Mischung aus Büro und Homeoffice', 'nur Homeoffice', 'nur Büroarbeit', 'weniger Urlaub'], a: 0, de: '„Mischform: zwei bis drei Tage im Büro, die übrige Zeit zu Hause“.', vi: '„Mischform“ = kết hợp: 2–3 ngày ở văn phòng, còn lại ở nhà.' }
+    ] }
+];
+
+/* =========================================================
+   CLIP SHADOWING (nghe – nhại lại). Nội dung tự soạn.
+   ========================================================= */
+const CLIPS = [
+  { id: 'baecker', emoji: '🥖', lvl: 'B1', title: { de: 'Beim Bäcker', vi: 'Ở tiệm bánh' }, voice: 'huber', lines: [
+    { de: 'Guten Morgen! Ich hätte gern drei Brötchen und ein Vollkornbrot, bitte.', vi: 'Chào buổi sáng! Cho tôi ba cái bánh mì nhỏ và một ổ bánh mì nguyên cám.' },
+    { de: 'Möchten Sie die Brötchen mit Körnern oder ohne?', vi: 'Bạn muốn bánh mì nhỏ có hạt hay không có hạt?' },
+    { de: 'Mit Körnern, bitte. Wie viel kostet das zusammen?', vi: 'Có hạt ạ. Tất cả hết bao nhiêu tiền?' },
+    { de: 'Das macht vier Euro achtzig. Zahlen Sie bar oder mit Karte?', vi: 'Tổng cộng 4,80 euro. Bạn trả tiền mặt hay bằng thẻ?' },
+    { de: 'Mit Karte, bitte. Danke und noch einen schönen Tag!', vi: 'Bằng thẻ ạ. Cảm ơn và chúc một ngày tốt lành!' } ] },
+  { id: 'arzt', emoji: '🩺', lvl: 'B1', title: { de: 'Arzttermin am Telefon', vi: 'Đặt lịch khám qua điện thoại' }, voice: 'weber', lines: [
+    { de: 'Praxis Doktor Schneider, guten Tag. Wie kann ich Ihnen helfen?', vi: 'Phòng khám bác sĩ Schneider xin chào. Tôi có thể giúp gì cho bạn?' },
+    { de: 'Guten Tag, ich habe seit drei Tagen Fieber und Husten. Ich brauche bitte einen Termin.', vi: 'Chào chị, tôi bị sốt và ho ba ngày rồi. Tôi cần một lịch hẹn.' },
+    { de: 'Wie wäre es morgen um zehn Uhr? Bitte bringen Sie Ihre Versichertenkarte mit.', vi: 'Ngày mai lúc mười giờ được không? Xin mang theo thẻ bảo hiểm.' },
+    { de: 'Das passt mir gut. Muss ich vorher etwas ausfüllen?', vi: 'Giờ đó phù hợp với tôi. Tôi có phải điền gì trước không?' },
+    { de: 'Ja, kommen Sie bitte zehn Minuten früher und füllen Sie den Anmeldebogen aus.', vi: 'Có, xin đến sớm mười phút và điền phiếu đăng ký.' } ] },
+  { id: 'wohnung', emoji: '🏠', lvl: 'B1', title: { de: 'Wohnungsbesichtigung', vi: 'Xem nhà' }, voice: 'opa', lines: [
+    { de: 'Willkommen! Die Wohnung hat zwei Zimmer, eine Küche und einen kleinen Balkon.', vi: 'Chào mừng! Căn hộ có hai phòng, một bếp và một ban công nhỏ.' },
+    { de: 'Sie gefällt mir sehr gut. Wie hoch sind die Nebenkosten?', vi: 'Tôi rất thích. Phí phụ là bao nhiêu?' },
+    { de: 'Die Kaltmiete beträgt 620 Euro und die Nebenkosten liegen bei 150 Euro im Monat.', vi: 'Tiền thuê chưa gồm phí phụ là 620 euro và phí phụ khoảng 150 euro mỗi tháng.' },
+    { de: 'Darf ich ein Haustier haben? Ich habe eine Katze.', vi: 'Tôi có được nuôi thú cưng không? Tôi có một con mèo.' },
+    { de: 'Das ist kein Problem, aber Sie müssen mir vorher Bescheid sagen.', vi: 'Không vấn đề gì, nhưng bạn phải báo cho tôi trước.' } ] },
+  { id: 'interview', emoji: '💼', lvl: 'B1–B2', title: { de: 'Sich im Vorstellungsgespräch vorstellen', vi: 'Tự giới thiệu khi phỏng vấn' }, voice: 'weber', lines: [
+    { de: 'Mein Name ist Linh Nguyen und ich komme ursprünglich aus Vietnam.', vi: 'Tên tôi là Linh Nguyen và tôi vốn đến từ Việt Nam.' },
+    { de: 'Seit drei Jahren lebe ich in Deutschland und arbeite in einem Restaurant.', vi: 'Tôi sống ở Đức được ba năm và làm việc trong một nhà hàng.' },
+    { de: 'In dieser Zeit habe ich viel über Teamarbeit und Kundenservice gelernt.', vi: 'Trong thời gian đó tôi đã học được nhiều về làm việc nhóm và dịch vụ khách hàng.' },
+    { de: 'Ich bewerbe mich bei Ihnen, weil ich mich beruflich weiterentwickeln möchte.', vi: 'Tôi ứng tuyển vào công ty vì muốn phát triển hơn nữa trong sự nghiệp.' },
+    { de: 'Meine größte Stärke ist, dass ich zuverlässig bin und schnell dazulerne.', vi: 'Điểm mạnh nhất của tôi là đáng tin cậy và học hỏi nhanh.' } ] },
+  { id: 'jobtel', emoji: '📞', lvl: 'B1', title: { de: 'Anruf wegen einer Stellenanzeige', vi: 'Gọi điện về tin tuyển dụng' }, voice: 'anna', lines: [
+    { de: 'Guten Tag, hier spricht Linh Nguyen. Ich rufe wegen Ihrer Stellenanzeige als Servicekraft an.', vi: 'Chào chị, Linh Nguyen đang nói. Tôi gọi về tin tuyển nhân viên phục vụ của công ty.' },
+    { de: 'Schön, dass Sie anrufen. Haben Sie Ihre Bewerbung schon geschickt?', vi: 'Rất vui vì bạn gọi. Bạn đã gửi hồ sơ chưa?' },
+    { de: 'Ja, ich habe sie gestern per E-Mail an Frau Becker geschickt.', vi: 'Rồi ạ, hôm qua tôi đã gửi qua email cho chị Becker.' },
+    { de: 'Dann lade ich Sie gern zu einem Vorstellungsgespräch ein. Passt Ihnen Dienstag um 14 Uhr?', vi: 'Vậy tôi xin mời bạn phỏng vấn. Thứ Ba lúc 14 giờ có được không?' },
+    { de: 'Ja, das passt mir gut. Vielen Dank, ich freue mich auf das Gespräch.', vi: 'Vâng, được ạ. Cảm ơn chị, tôi rất mong buổi phỏng vấn.' } ] },
+  { id: 'meeting', emoji: '🖥️', lvl: 'B2', title: { de: 'Teambesprechung', vi: 'Họp nhóm' }, voice: 'anna', lines: [
+    { de: 'Ich schlage vor, dass wir die Aufgaben im Team künftig gerechter verteilen.', vi: 'Tôi đề xuất từ nay chúng ta phân chia công việc trong nhóm công bằng hơn.' },
+    { de: 'Das klingt vernünftig, aber wir sollten zuerst klären, wer wofür zuständig ist.', vi: 'Nghe hợp lý, nhưng trước hết ta nên làm rõ ai phụ trách việc gì.' },
+    { de: 'Außerdem wäre es hilfreich, wenn wir uns einmal pro Woche kurz abstimmen würden.', vi: 'Ngoài ra sẽ rất hữu ích nếu mỗi tuần ta trao đổi ngắn một lần.' },
+    { de: 'Einverstanden. Wenn alle zustimmen, probieren wir das einen Monat lang aus.', vi: 'Đồng ý. Nếu mọi người tán thành, ta thử trong một tháng.' },
+    { de: 'Danach werten wir gemeinsam aus, ob sich die Zusammenarbeit tatsächlich verbessert hat.', vi: 'Sau đó cùng đánh giá xem sự hợp tác có thật sự cải thiện không.' } ] },
+  { id: 'gehalt', emoji: '💶', lvl: 'B2', title: { de: 'Gehaltsverhandlung', vi: 'Thương lượng lương' }, voice: 'weber', lines: [
+    { de: 'Ihre Unterlagen haben uns überzeugt. Jetzt würde ich gern über das Gehalt sprechen.', vi: 'Hồ sơ của bạn đã thuyết phục chúng tôi. Giờ tôi muốn bàn về mức lương.' },
+    { de: 'Aufgrund meiner Erfahrung stelle ich mir ein Bruttogehalt von 3.200 Euro im Monat vor.', vi: 'Dựa trên kinh nghiệm, tôi hình dung mức lương gộp 3.200 euro mỗi tháng.' },
+    { de: 'Das liegt etwas über unserem Rahmen. Wären Sie auch mit 3.000 Euro einverstanden?', vi: 'Mức đó hơi cao hơn khung của chúng tôi. Bạn có đồng ý với 3.000 euro không?' },
+    { de: 'Wenn ich dafür dreißig Urlaubstage und eine Weiterbildung bekomme, kann ich mir das vorstellen.', vi: 'Nếu đổi lại tôi có ba mươi ngày phép và một khoá đào tạo thêm thì tôi có thể chấp nhận.' },
+    { de: 'Gut, das lässt sich bestimmt einrichten. Ich schicke Ihnen den Vertrag bis Freitag.', vi: 'Được, chắc chắn sắp xếp được. Tôi sẽ gửi hợp đồng cho bạn trước thứ Sáu.' } ] }
+];
+
+const RESOURCES = [
+  { name: 'DW Deutsch lernen', url: 'https://learngerman.dw.com', d: { de: 'Nicos Weg, „Langsam gesprochene Nachrichten“ u. a. – Videos mit Transkript, A1–C1.', vi: 'Nicos Weg, tin tức đọc chậm… – video có transcript, A1–C1.' } },
+  { name: 'DW Deutsch lernen (YouTube)', url: 'https://www.youtube.com/@dwlearngerman', d: { de: 'Kurze Videos zu Alltag und Beruf.', vi: 'Video ngắn về đời sống và công việc.' } },
+  { name: 'Slow German', url: 'https://slowgerman.com', d: { de: 'Langsam gesprochene Podcasts mit Transkript – ideal zum Shadowing.', vi: 'Podcast nói chậm kèm transcript – rất hợp để shadowing.' } },
+  { name: 'Easy German (YouTube)', url: 'https://www.youtube.com/@EasyGerman', d: { de: 'Straßeninterviews mit deutschen Untertiteln – echte Alltagssprache, viele Dialekte.', vi: 'Phỏng vấn đường phố có phụ đề tiếng Đức – tiếng nói thật, nhiều giọng vùng miền.' } },
+  { name: 'ARD Mediathek', url: 'https://www.ardmediathek.de', d: { de: 'Sendungen mit Untertiteln – für B2+.', vi: 'Chương trình có phụ đề – dành cho B2 trở lên.' } },
+  { name: 'Goethe-Institut Übungen', url: 'https://www.goethe.de/de/spr/ueb.html', d: { de: 'Kostenlose Übungen und Modelltests B1/B2.', vi: 'Bài tập và đề thi thử B1/B2 miễn phí.' } }
+];
+
+/* =========================================================
+   content2.js – giọng khác biệt hơn, tình huống nhập vai, vật phẩm ngôi nhà
+   ========================================================= */
+
+/* Giọng: khác biệt mạnh hơn về cao độ/tốc độ + giọng "đám mây" (tuỳ chọn) */
+const VOICE_TUNE = {
+  weber: { pitch: 0.85, rate: 0.95, cloudVoice: 'onyx',
+    cloudStyle: 'Sprich ruhig, formell und klar in Hochdeutsch, wie ein erfahrener Personalleiter.' },
+  huber: { pitch: 1.1, rate: 0.9, cloudVoice: 'shimmer',
+    cloudStyle: 'Sprich mit deutlichem bayerischem Akzent und Dialekt, warmherzig, wie eine 45-jährige Münchnerin.' },
+  opa:   { pitch: 0.55, rate: 0.62, cloudVoice: 'echo',
+    cloudStyle: 'Sprich wie ein 78-jähriger Mann: langsam, leise, leicht brüchig, mit kleinen Pausen.' },
+  lena:  { pitch: 1.9, rate: 1.1, cloudVoice: 'nova',
+    cloudStyle: 'Sprich wie ein 8-jähriges Mädchen: hell, aufgeregt, kindlich, etwas schnell.' },
+  anna:  { pitch: 1.25, rate: 1.2, cloudVoice: 'coral',
+    cloudStyle: 'Sprich wie eine junge Berlinerin: schnell, locker, mit Berliner Umgangston.' }
+};
+PERSONAS.forEach(p => Object.assign(p, VOICE_TUNE[p.id] || {}));
+
+/* Vật phẩm để xây nhà (kiếm xu 🪙 rồi mua) */
+const ITEMS = [
+  { id: 'sun',       e: '☀️', cost: 30,  n: { de: 'Sonne',          vi: 'Mặt trời' } },
+  { id: 'cloud',     e: '☁️', cost: 30,  n: { de: 'Wolke',          vi: 'Đám mây' } },
+  { id: 'door',      e: '🚪', cost: 30,  n: { de: 'Tür',            vi: 'Cửa ra vào' } },
+  { id: 'window',    e: '🪟', cost: 30,  n: { de: 'Fenster',        vi: 'Cửa sổ' } },
+  { id: 'walls',     e: '🧱', cost: 40,  n: { de: 'Wände',          vi: 'Tường' } },
+  { id: 'flowers',   e: '🌷', cost: 40,  n: { de: 'Blumenbeet',     vi: 'Luống hoa' } },
+  { id: 'mailbox',   e: '📮', cost: 40,  n: { de: 'Briefkasten',    vi: 'Hòm thư' } },
+  { id: 'chimney',   e: '♨️', cost: 50,  n: { de: 'Schornstein',    vi: 'Ống khói' } },
+  { id: 'fence',     e: '🪵', cost: 50,  n: { de: 'Gartenzaun',     vi: 'Hàng rào' } },
+  { id: 'butterfly', e: '🦋', cost: 50,  n: { de: 'Schmetterling',  vi: 'Bươm bướm' } },
+  { id: 'roof',      e: '🏠', cost: 60,  n: { de: 'Dach',           vi: 'Mái nhà' } },
+  { id: 'balloons',  e: '🎈', cost: 60,  n: { de: 'Luftballons',    vi: 'Bóng bay' } },
+  { id: 'tree',      e: '🌳', cost: 70,  n: { de: 'Apfelbaum',      vi: 'Cây táo' } },
+  { id: 'lantern',   e: '🏮', cost: 70,  n: { de: 'Laterne',        vi: 'Đèn lồng' } },
+  { id: 'cat',       e: '🐱', cost: 80,  n: { de: 'Hauskatze',      vi: 'Chú mèo' } },
+  { id: 'rainbow',   e: '🌈', cost: 100, n: { de: 'Regenbogen',     vi: 'Cầu vồng' } }
+];
+
+/* Tình huống nhập vai.
+   form = cách xưng hô; offline = id kịch bản offline (nếu có) trong SCENARIOS */
+const SCEN2 = [
+  { id: 'baeckerei', group: 'alltag', emoji: '🥖', color: '#FFE6D5', persona: 'huber', form: 'Sie', offline: 'baeckerei',
+    title: { de: 'Beim Bäcker', vi: 'Ở tiệm bánh' }, sub: { de: 'Frühstück kaufen', vi: 'Mua đồ ăn sáng' },
+    role: { de: 'Du bist Kunde/Kundin und willst Frühstück kaufen.', vi: 'Bạn là khách hàng muốn mua đồ ăn sáng.' },
+    partner: { de: 'Frau Huber, freundliche Bäckerin aus Bayern.', vi: 'Bà Huber, cô bán bánh thân thiện người Bayern.' },
+    goals: [{ de: 'Brötchen oder Brot bestellen', vi: 'Gọi bánh mì' }, { de: 'Nach dem Preis fragen', vi: 'Hỏi giá' }, { de: 'Bezahlen (bar oder Karte)', vi: 'Thanh toán' }],
+    ai: 'Beim Bäcker: Die lernende Person kauft Frühstück. Du fragst nach Wünschen, nennst Preise und fragst nach der Zahlungsart.',
+    opener: 'Grüß Gott! Was darf’s denn sein?' },
+  { id: 'arzt', group: 'alltag', emoji: '🩺', color: '#D5F5E8', persona: 'weber', form: 'Sie', offline: 'arzt',
+    title: { de: 'Beim Arzt anrufen', vi: 'Gọi đặt lịch khám' }, sub: { de: 'Termin vereinbaren', vi: 'Hẹn lịch bác sĩ' },
+    role: { de: 'Du bist krank und rufst in der Arztpraxis an.', vi: 'Bạn bị ốm và gọi điện đến phòng khám.' },
+    partner: { de: 'Herr Weber, Mitarbeiter an der Anmeldung der Praxis.', vi: 'Ông Weber, nhân viên lễ tân phòng khám.' },
+    goals: [{ de: 'Deine Beschwerden nennen', vi: 'Nói triệu chứng' }, { de: 'Einen Termin vereinbaren', vi: 'Hẹn được lịch' }, { de: 'Fragen, was du mitbringen sollst', vi: 'Hỏi cần mang gì' }],
+    ai: 'Telefonat mit einer Arztpraxis: Die lernende Person ist krank und will einen Termin. Frage nach Beschwerden, schlage Termine vor, erwähne Versichertenkarte.',
+    opener: 'Praxis Dr. Schneider, guten Tag. Wie kann ich Ihnen helfen?' },
+  { id: 'wohnung', group: 'alltag', emoji: '🏠', color: '#E6DCFF', persona: 'opa', form: 'Sie', offline: 'wohnung',
+    title: { de: 'Wohnung besichtigen', vi: 'Xem nhà' }, sub: { de: 'Mit dem Vermieter sprechen', vi: 'Nói chuyện với chủ nhà' },
+    role: { de: 'Du suchst eine Wohnung und besichtigst sie.', vi: 'Bạn đang tìm nhà và đi xem nhà.' },
+    partner: { de: 'Opa Karl, 78, ein netter, aber langsamer Vermieter.', vi: 'Ông Karl, 78 tuổi, chủ nhà tốt bụng nhưng nói chậm.' },
+    goals: [{ de: 'Nach Miete und Nebenkosten fragen', vi: 'Hỏi tiền thuê và phí phụ' }, { de: 'Über ein Haustier sprechen', vi: 'Hỏi về thú cưng' }, { de: 'Einen Einzugstermin klären', vi: 'Thống nhất ngày dọn vào' }],
+    ai: 'Wohnungsbesichtigung: Du bist der Vermieter und zeigst die 2-Zimmer-Wohnung (Kaltmiete 620 €, Nebenkosten 150 €, Balkon, frei ab dem Ersten des nächsten Monats). Haustiere nur nach Absprache.',
+    opener: 'Guten Tag, kommen Sie nur herein. Das ist die Wohnung. Wie gefällt sie Ihnen?' },
+  { id: 'smalltalk', group: 'alltag', emoji: '👋', color: '#FFF4BF', persona: 'lena', form: 'du', offline: 'smalltalk',
+    title: { de: 'Nachbarskind im Treppenhaus', vi: 'Gặp bé hàng xóm' }, sub: { de: 'Smalltalk', vi: 'Trò chuyện xã giao' },
+    role: { de: 'Du bist neu im Haus und triffst ein Kind im Treppenhaus.', vi: 'Bạn mới chuyển đến và gặp một bé ở cầu thang.' },
+    partner: { de: 'Lena, 8 Jahre alt, neugierig, duzt dich.', vi: 'Bé Lena, 8 tuổi, tò mò, xưng “du” với bạn.' },
+    goals: [{ de: 'Dich vorstellen', vi: 'Tự giới thiệu' }, { de: 'Lena eine Frage über ihre Hobbys stellen', vi: 'Hỏi Lena về sở thích' }, { de: 'Dich freundlich verabschieden', vi: 'Chào tạm biệt' }],
+    ai: 'Im Treppenhaus: Die lernende Person ist neu im Haus. Du bist Lena, ein neugieriges Kind, und stellst viele Fragen (Name, Woher, Warum, Haustiere).',
+    opener: 'Hallo! Wer bist du denn? Wohnst du jetzt hier?' },
+  { id: 'buerger', group: 'alltag', emoji: '🏛️', color: '#D6EBFF', persona: 'weber', form: 'Sie',
+    title: { de: 'Im Bürgeramt', vi: 'Ở Bürgeramt' }, sub: { de: 'Wohnsitz anmelden', vi: 'Đăng ký cư trú' },
+    role: { de: 'Du willst deinen neuen Wohnsitz anmelden.', vi: 'Bạn muốn đăng ký nơi ở mới.' },
+    partner: { de: 'Herr Weber, sachlicher Sachbearbeiter im Bürgeramt.', vi: 'Ông Weber, nhân viên Bürgeramt nghiêm túc, làm đúng quy trình.' },
+    goals: [{ de: 'Dein Anliegen erklären', vi: 'Nói rõ mục đích' }, { de: 'Deine Unterlagen nennen', vi: 'Kể giấy tờ mang theo' }, { de: 'Fragen, wie es weitergeht', vi: 'Hỏi bước tiếp theo' }],
+    ai: 'Im Bürgeramt: Anmeldung des Wohnsitzes. Du brauchst Pass, Mietvertrag und Wohnungsgeberbestätigung. Frage danach und erkläre den nächsten Schritt.',
+    opener: 'Guten Tag. Nehmen Sie bitte Platz. Was kann ich für Sie tun?' },
+  { id: 'bank', group: 'alltag', emoji: '🏦', color: '#FFD6E5', persona: 'anna', form: 'Sie',
+    title: { de: 'Bankkonto eröffnen', vi: 'Mở tài khoản ngân hàng' }, sub: { de: 'Beratung in der Bank', vi: 'Tư vấn tại ngân hàng' },
+    role: { de: 'Du möchtest ein Girokonto eröffnen.', vi: 'Bạn muốn mở tài khoản thanh toán.' },
+    partner: { de: 'Anna, junge Bankberaterin, spricht schnell, siezt dich aber.', vi: 'Anna, nhân viên ngân hàng trẻ, nói nhanh nhưng xưng “Sie”.' },
+    goals: [{ de: 'Sagen, dass du ein Konto möchtest', vi: 'Nói bạn muốn mở tài khoản' }, { de: 'Nach den Kosten fragen', vi: 'Hỏi phí' }, { de: 'Fragen, welche Unterlagen du brauchst', vi: 'Hỏi cần giấy tờ gì' }],
+    ai: 'In der Bank: Eröffnung eines Girokontos. Kosten 4,90 € pro Monat, benötigt: Pass/Aufenthaltstitel, Meldebescheinigung. Frage nach Wunsch (Online-Banking, Karte).',
+    opener: 'Hallo und willkommen bei der Stadtbank! Wie kann ich Ihnen helfen?' },
+  { id: 'reklamation', group: 'alltag', emoji: '🛒', color: '#FFE6D5', persona: 'huber', form: 'Sie',
+    title: { de: 'Etwas zurückgeben', vi: 'Đổi trả hàng' }, sub: { de: 'Reklamation im Geschäft', vi: 'Khiếu nại ở cửa hàng' },
+    role: { de: 'Dein neuer Wasserkocher funktioniert nicht.', vi: 'Ấm đun nước mới của bạn bị hỏng.' },
+    partner: { de: 'Frau Huber, Verkäuferin aus Bayern, freundlich, aber genau.', vi: 'Bà Huber, nhân viên bán hàng người Bayern, thân thiện nhưng kỹ tính.' },
+    goals: [{ de: 'Das Problem erklären', vi: 'Giải thích sự cố' }, { de: 'Umtausch oder Geld zurück verlangen', vi: 'Yêu cầu đổi hoặc hoàn tiền' }, { de: 'Höflich bleiben und die Lösung annehmen', vi: 'Giữ lịch sự và chấp nhận giải pháp' }],
+    ai: 'Reklamation: Ein Wasserkocher (vor 5 Tagen gekauft) geht nicht an. Du brauchst den Kassenbon; Umtausch oder Gutschrift sind möglich. Sei freundlich, aber bestehe auf dem Bon.',
+    opener: 'Servus! Kann i Ihnen helfen?' },
+  { id: 'laerm', group: 'alltag', emoji: '🔊', color: '#E6DCFF', persona: 'opa', form: 'Sie',
+    title: { de: 'Höflich beschweren', vi: 'Phàn nàn lịch sự' }, sub: { de: 'Lärm im Haus', vi: 'Tiếng ồn trong nhà' },
+    role: { de: 'Dein Nachbar hört abends sehr laut Musik.', vi: 'Hàng xóm nghe nhạc rất to vào buổi tối.' },
+    partner: { de: 'Opa Karl, 78, hört schlecht, ist aber freundlich.', vi: 'Ông Karl, 78 tuổi, nghe kém nhưng thân thiện.' },
+    goals: [{ de: 'Das Problem höflich ansprechen', vi: 'Nêu vấn đề lịch sự' }, { de: 'Eine Lösung vorschlagen', vi: 'Đề xuất giải pháp' }, { de: 'Dich freundlich verabschieden', vi: 'Chào tạm biệt thân thiện' }],
+    ai: 'Beschwerde über Lärm: Du bist der ältere Nachbar, hörst Musik laut, weil du schlecht hörst. Du bist nicht böse, brauchst aber klare, höfliche Bitten (z. B. Kopfhörer, nach 22 Uhr leiser).',
+    opener: 'Ah, guten Abend! Was führt Sie denn zu mir?' },
+  { id: 'interview', group: 'arbeit', emoji: '🤝', color: '#D5F5E8', persona: 'weber', form: 'Sie', offline: 'interview',
+    title: { de: 'Vorstellungsgespräch', vi: 'Phỏng vấn xin việc' }, sub: { de: 'Der große Moment', vi: 'Khoảnh khắc quan trọng' },
+    role: { de: 'Du bewirbst dich auf eine Stelle (z. B. Servicekraft).', vi: 'Bạn ứng tuyển một vị trí (vd: nhân viên phục vụ).' },
+    partner: { de: 'Herr Weber, Personalleiter, freundlich und formell.', vi: 'Ông Weber, trưởng phòng nhân sự, lịch sự và trang trọng.' },
+    goals: [{ de: 'Dich kurz vorstellen', vi: 'Giới thiệu ngắn về mình' }, { de: 'Deine Berufserfahrung beschreiben', vi: 'Nói về kinh nghiệm' }, { de: 'Stärken nennen', vi: 'Nêu điểm mạnh' }, { de: 'Eine eigene Frage stellen', vi: 'Tự đặt một câu hỏi' }],
+    ai: 'Vorstellungsgespräch bei einer deutschen Firma. Fragen nacheinander: Vorstellung, Motivation, Berufserfahrung, Stärken/Schwächen, Gehaltsvorstellung, Fragen der Bewerber/in.',
+    opener: 'Guten Tag, nehmen Sie bitte Platz. Schön, dass Sie da sind. Erzählen Sie doch kurz etwas über sich.' },
+  { id: 'jobtel', group: 'arbeit', emoji: '📞', color: '#D6EBFF', persona: 'anna', form: 'Sie', offline: 'telefon',
+    title: { de: 'Anruf wegen Stellenanzeige', vi: 'Gọi hỏi tin tuyển dụng' }, sub: { de: 'Telefonat mit der Personalabteilung', vi: 'Gọi phòng nhân sự' },
+    role: { de: 'Du rufst wegen einer Stellenanzeige an.', vi: 'Bạn gọi điện về một tin tuyển dụng.' },
+    partner: { de: 'Anna aus der Personalabteilung, schnell und freundlich.', vi: 'Anna ở phòng nhân sự, nói nhanh và thân thiện.' },
+    goals: [{ de: 'Sagen, warum du anrufst', vi: 'Nói lý do gọi' }, { de: 'Fragen, ob die Stelle noch frei ist', vi: 'Hỏi vị trí còn trống không' }, { de: 'Einen Termin fürs Gespräch vereinbaren', vi: 'Hẹn lịch phỏng vấn' }],
+    ai: 'Telefonat mit der Personalabteilung der Firma Müller wegen einer Stellenanzeige. Die Stelle ist noch frei, Bewerbung per E-Mail an Frau Becker, Gespräch Dienstag oder Mittwoch.',
+    opener: 'Firma Müller, Personalabteilung, guten Tag. Was kann ich für Sie tun?' },
+  { id: 'krank', group: 'arbeit', emoji: '🤒', color: '#FFF4BF', persona: 'weber', form: 'Sie',
+    title: { de: 'Krank beim Chef melden', vi: 'Báo ốm với sếp' }, sub: { de: 'Krankmeldung am Telefon', vi: 'Báo nghỉ ốm qua điện thoại' },
+    role: { de: 'Du bist krank und kannst nicht zur Arbeit kommen.', vi: 'Bạn bị ốm và không đến làm được.' },
+    partner: { de: 'Herr Weber, dein Chef, sachlich, aber verständnisvoll.', vi: 'Ông Weber, sếp của bạn, thẳng thắn nhưng thông cảm.' },
+    goals: [{ de: 'Sagen, dass du krank bist', vi: 'Báo là bạn ốm' }, { de: 'Sagen, wie lange du fehlst', vi: 'Nói nghỉ bao lâu' }, { de: 'Die Krankschreibung (Attest) erwähnen', vi: 'Nhắc giấy xác nhận nghỉ ốm' }],
+    ai: 'Krankmeldung: Der Chef nimmt den Anruf morgens an. Er fragt nach Dauer, Attest (ab dem dritten Tag Pflicht, eAU), dringenden Aufgaben und wünscht gute Besserung.',
+    opener: 'Weber. Guten Morgen. Sie rufen so früh an, ist etwas passiert?' },
+  { id: 'gehalt', group: 'arbeit', emoji: '💶', color: '#FFD6E5', persona: 'huber', form: 'Sie',
+    title: { de: 'Gehalt verhandeln', vi: 'Thương lượng lương' }, sub: { de: 'Nach dem Vorstellungsgespräch', vi: 'Sau buổi phỏng vấn' },
+    role: { de: 'Du bekommst ein Angebot und sprichst über das Gehalt.', vi: 'Bạn nhận được lời mời và bàn về mức lương.' },
+    partner: { de: 'Frau Huber, Personalerin aus Bayern, freundlich, aber verhandelt hart.', vi: 'Bà Huber, nhân sự người Bayern, thân thiện nhưng mặc cả cứng.' },
+    goals: [{ de: 'Deine Gehaltsvorstellung nennen', vi: 'Nêu mức lương mong muốn' }, { de: 'Deine Wünsche begründen (Erfahrung)', vi: 'Giải thích bằng kinh nghiệm' }, { de: 'Einen Kompromiss finden', vi: 'Tìm được thoả hiệp' }],
+    ai: 'Gehaltsverhandlung: Das Angebot liegt bei 3.000 € brutto/Monat, möglich bis 3.200 € bei guter Begründung, dazu 28 Urlaubstage. Leichter bayerischer Einschlag, aber verständlich.',
+    opener: 'Griaß Eahna! Ihre Unterlagen haben uns überzeugt. Sprechen wir jetzt über das Gehalt?' }
+];
+const OFFLINE_MAP = Object.fromEntries(SCEN2.filter(s => s.offline).map(s => [s.id, s.offline]));
+
+/* =========================================================
+   i18n.js – giao diện song ngữ DE / VI
+   ========================================================= */
+const I18N = {
+de: {
+  nHome: 'Start', nVocab: 'Wortschatz', nQuiz: 'Quiz', nTest: 'Tests B1/B2', nShadow: 'Shadowing', nChat: 'Gespräch', nSettings: 'Einstellungen', nGuide: 'Anleitung',
+  tagline: 'Niveau B1 · Ziel: Alltag & Jobsuche in Deutschland',
+  greet: 'Hallo{n}! 👋', sod: 'Satz des Tages',
+  stStreak: 'Tage in Folge 🔥', stLearned: 'Wörter gelernt', stDue: 'heute zu wiederholen', stChats: 'Gespräche',
+  tVocab: 'Wortschatz', tVocabS: 'Karteikarten mit Bild & Beispiel', tQuiz: 'Schnell-Quiz', tQuizS: 'Bild, Definition oder Lückensatz',
+  tTest: 'Tests B1/B2', tTestS: 'Grammatik, Wortschatz, Lesen', tShadow: 'Shadowing', tShadowS: 'Hören, nachsprechen, vergleichen',
+  tChat: 'Mit Deutschen sprechen', tChatS: '5 Stimmen, 6 Situationen',
+  profile: 'Dein Profil', pName: 'Name', pNamePh: 'Dein Name', pGoal: 'Schwerpunkt', gAll: 'Beides', gAlltag: 'Alltag', gArbeit: 'Arbeit & Bewerbung',
+  pTarget: 'Wörter pro Tag', save: 'Speichern', saved: 'Gespeichert ✔',
+  vTopic: 'Thema', cAll: 'Alle', cAlltag: 'Alltag', cArbeit: 'Arbeit', cMine: 'Meine Wörter', vMode: 'Modus', mImg: 'Bild ansehen → Wort raten', mDe: 'Wort ansehen → Bedeutung erinnern',
+  vLeft: 'Noch {n} Karten in dieser Runde',
+  flipImg: 'Wie heißt das auf Deutsch? (Klicken zum Umdrehen)', flipDe: 'Was bedeutet das? (Klicken zum Umdrehen)',
+  lblDef: 'Erklärung', lblUse: 'Im Alltag', lblEx: 'Beispiel', showVi: '🇻🇳 Vietnamesisch anzeigen',
+  again: '✗ Noch nicht', hard: '~ Fast', good: '✓ Kann ich',
+  emptyCat: 'In diesem Thema gibt es noch keine Wörter. Füge unten welche hinzu. 🙂',
+  allDone: 'Heute alles wiederholt! Ich mische alle Karten für eine Extra-Runde.', goalReached: '🎉 Tagesziel erreicht!',
+  addTitle: '➕ Eigenes Wort hinzufügen', noNoun: '(kein Nomen)', phDe: 'Deutsches Wort (z. B. Bewerbung)', phPl: 'Plural (z. B. die Bewerbungen)', phVi: 'Bedeutung auf Vietnamesisch',
+  phE: 'Emoji als Bild (z. B. 📄)', phEx: 'Beispielsatz auf Deutsch', phExVi: 'Übersetzung des Satzes', phUse: 'Gebrauch im Alltag (optional)', addBtn: 'Wort hinzufügen', added: 'Wort hinzugefügt ✔',
+  qScore: 'Punkte', qNextBtn: 'Nächste Frage ↻', qNeed: 'Mindestens 4 Wörter nötig.',
+  qImg: 'Welches Wort passt zu Bild und Erklärung?', qDef: 'Welches Wort wird hier erklärt?', qGap: 'Welches Wort fehlt im Satz?', qVi: 'Welches deutsche Wort bedeutet',
+  testTitle: 'Kleine Tests B1 / B2', testIntro: 'Kurze Tests mit sofortiger Erklärung. Am Ende siehst du deine Ergebnisse nach Niveau.', testLevel: 'Niveau', lvlMix: 'B1 + B2 gemischt',
+  testType: 'Testart', typeGV: 'Grammatik & Wortschatz (10 Fragen)', typeRead: 'Leseverstehen', start: '▶ Start',
+  testQ: 'Frage {i} von {n}', next: 'Weiter →', finish: 'Ergebnis ansehen', correct: '✅ Richtig!', wrong: '❌ Leider falsch.', rightAns: 'Richtig ist:',
+  testDone: 'Test beendet', score: '{s} von {n} richtig', again2: '↻ Nochmal', toSetup: 'Neuer Test', review: 'Deine Fehler',
+  verdict90: 'Sehr stark! Du bist bereit für das nächste Niveau.', verdict70: 'Gut! Wiederhole die Fehler und mach weiter.', verdict50: 'Okay. Übe die markierten Themen noch einmal.', verdict0: 'Noch Luft nach oben. Wiederhole die Grundlagen und versuche es später erneut.',
+  hist: 'Letzte Ergebnisse', histNone: 'Noch keine Tests gemacht.', catGram: 'Grammatik', catVocab: 'Wortschatz', catRead: 'Lesen', noWrong: 'Keine Fehler – super! 🎉',
+  shAudio: '🎧 Audio-Clips', shVideo: '🎬 Eigenes Video', shRes: '🔗 Quellen', shClips: 'Clips', shPick: 'Wähle links einen Clip.', shLines: 'Sätze',
+  shVoice: 'Stimme', shSpeed: 'Tempo', shLoop: 'Jeden Satz 3× wiederholen', shShowVi: 'Übersetzung zeigen', shHide: 'Text verdecken (Hörtraining)',
+  shPlayAll: '▶ Alles anhören', shShadow: '🎧 Shadowing-Modus', shStop: '⏹ Stopp', shYourTurn: '🎙 Du bist dran!',
+  shHow: 'Shadowing-Modus: Du hörst einen Satz und sprichst ihn in der Pause sofort nach. 🎙 neben jedem Satz nimmt dich auf und zeigt dir, welche Wörter erkannt wurden.',
+  shRec: 'Aufnahme läuft … nochmal klicken zum Beenden', shScore: 'Erkannt: {p} %', shNoSR: 'Keine Spracherkennung in diesem Browser (nutze Chrome/Edge). Hör dir deine Aufnahme an und vergleiche selbst.', shMine: 'Deine Aufnahme:', shHeard: 'Erkannter Text:',
+  micDenied: 'Mikrofon nicht erlaubt. Bitte im Browser freigeben.', micNo: 'Dein Browser unterstützt keine Spracherkennung. Nutze Chrome oder Edge.',
+  vdSource: 'Video wählen', vdYt: 'YouTube-Link', vdLoad: 'Laden', vdFile: 'oder Video-/Audiodatei vom Computer', vdEmpty: 'Noch kein Video geladen.',
+  vdTrans: 'Transkript', vdTransPh: 'Transkript hier einfügen. Optional mit Zeit am Zeilenanfang:\n00:05 Hallo und herzlich willkommen!\n00:09 Heute sprechen wir über …', vdApply: 'Transkript übernehmen',
+  vdName: 'Name', vdNamePh: 'Name zum Speichern', vdSave: '💾 Speichern', vdSaved: 'Gespeicherte Videos', vdDel: 'Löschen',
+  vdBack: '⏪ 5 s', vdFwd: '5 s ⏩', vdPlay: '⏯', vdSpeed: 'Tempo', vdA: 'A setzen', vdB: 'B setzen', vdLoop: 'A–B wiederholen', vdClr: 'A/B löschen',
+  vdHint: 'Tipp: Mit Zeitangaben im Transkript springt das Video beim Klick auf eine Zeile dorthin, und die aktuelle Zeile wird markiert. 🔁 wiederholt genau diese Zeile.',
+  vdBadUrl: 'Das ist kein gültiger YouTube-Link.', vdYtFail: 'YouTube konnte nicht geladen werden (offline?).', vdNeedVideo: 'Lade zuerst ein Video.', vdLoadedFile: 'Datei geladen.', vdSavedOk: 'Gespeichert ✔',
+  resNote: 'Ich konnte die Links aus meiner Umgebung nicht live prüfen. Öffne sie und lade passende Videos oben in „Eigenes Video“.',
+  chStep1: '1. Sprecher wählen', chStep2: '2. Situation wählen', autoSpeak: 'Antworten automatisch vorlesen', chStart: '▶ Start / Neu beginnen', chPh: 'Auf Deutsch schreiben oder sprechen …', chSend: 'Senden', micTitle: 'Auf Deutsch sprechen',
+  modeAI: '🤖 <b>KI-Modus</b>: freies Gespräch mit Korrektur.', modeOff: '📜 <b>Offline-Modus</b> (Drehbuch). Mit API-Key unter Einstellungen wird das Gespräch frei.',
+  chIntro: 'Situation: {s}. Antworte auf Deutsch. Mit 🎤 kannst du sprechen.', chEnd: '🎉 Situation beendet! Klicke „Start / Neu beginnen“ für eine andere Stimme oder Situation.', chWait: '… antwortet …', chErr: '⚠️ KI-Fehler: {e}\nPrüfe API-Key und Modell in den Einstellungen.',
+  chNoteAi: 'KI', chNoteOff: 'Drehbuch',
+  tipShort: 'Der Satz ist sehr kurz. Versuche einen ganzen Satz (Subjekt + Verb + Ergänzung).', tipAge: 'Alter: „Ich bin 30 Jahre alt“ (mit „bin“ und „alt“), nicht „habe“.', tipMoch: '„möchte“ schreibt man mit ö.', tipCold: 'Achtung: „Mir ist kalt/warm“, aber „Ich habe Hunger/Durst“.', tipNoun: 'Nomen schreibt man im Deutschen groß: „{w}“.', tipPunct: 'Denk an das Satzzeichen am Ende.',
+  sAiTitle: 'KI-Modus (optional, freies Gespräch)', sAiText: 'Gib deinen Anthropic-API-Key ein, damit die virtuellen Deutschen frei antworten, dich korrigieren und kurze Tipps geben. Der Key bleibt nur in deinem Browser. Ohne Key läuft der Offline-Modus.',
+  sKey: 'API-Key', sModel: 'Modell', sSave: 'Speichern', sClear: 'Key löschen', keyDel: 'Key gelöscht',
+  sVoiceTitle: 'Stimmen der Sprecher', sVoiceText: 'Welche deutschen Stimmen es gibt, hängt von deinem Browser/Betriebssystem ab. Wähle für jeden Sprecher eine Stimme und probiere sie aus.', sRate: 'Allgemeine Geschwindigkeit (×)', noVoices: 'Keine deutschen Stimmen gefunden. Installiere ein deutsches Sprachpaket im Betriebssystem oder nutze Chrome/Edge.', tryV: '🔊 Testen',
+  sData: 'Daten', sReset: 'Gesamten Fortschritt löschen', resetAsk: 'Fortschritt, eigene Wörter und Einstellungen wirklich löschen?', noTTS: 'Dein Browser kann nicht vorlesen.',
+  guideHtml: `<h2>Anleitung</h2>
+<ol>
+<li><b>Sprache wechseln:</b> Oben rechts <b>DE | VI</b>. Standard ist Deutsch (Immersion). Auf Deutsch sind Vietnamesisch-Hilfen zuerst versteckt und per Klick sichtbar.</li>
+<li><b>Wortschatz:</b> Bild ansehen, Wort raten, Karte umdrehen, dann ehrlich bewerten. „Kann ich“ zeigt die Karte nach 1, 2, 4, 7, 15 Tagen wieder.</li>
+<li><b>Quiz:</b> Bild-, Definitions- und Lückensatz-Fragen.</li>
+<li><b>Tests B1/B2:</b> Grammatik, Wortschatz und Leseverstehen mit Erklärung nach jeder Frage und Auswertung nach Niveau.</li>
+<li><b>Shadowing:</b> (a) Audio-Clips mit verschiedenen Stimmen, Satz für Satz, mit Aufnahme und Erkennungs-Check. (b) Eigenes Video: YouTube-Link oder Datei laden, Transkript einfügen, A–B-Wiederholung und Tempo ändern.</li>
+<li><b>Gespräch:</b> Sprecher (Stimme) und Situation wählen, tippen oder 🎤 sprechen. Die Chips sind Hilfen, wenn du nicht weiterweißt.</li>
+</ol>
+<h3>Wichtig</h3>
+<ul>
+<li>Spracherkennung (🎤) funktioniert am besten in <b>Chrome oder Edge</b>.</li>
+<li>Es sind Computerstimmen. Einen echten bayerischen Akzent gibt es im Browser nicht; „Frau Huber“ nutzt bayerische Wörter und – wenn vorhanden – eine österreichische Stimme.</li>
+<li><b>YouTube-Einbettung</b> funktioniert nicht zuverlässig, wenn du die Datei per Doppelklick öffnest (file://). Starte einen kleinen Server: <code>python -m http.server 8000</code> im Ordner und öffne <code>http://localhost:8000</code>. Oder lade das Video direkt als Datei.</li>
+<li>Fortschritt und API-Key liegen nur in deinem Browser (localStorage).</li>
+</ul>`
+},
+vi: {
+  nHome: 'Trang chủ', nVocab: 'Từ vựng', nQuiz: 'Quiz', nTest: 'Test B1/B2', nShadow: 'Shadowing', nChat: 'Hội thoại', nSettings: 'Cài đặt', nGuide: 'Hướng dẫn',
+  tagline: 'Trình độ B1 · Mục tiêu: giao tiếp hằng ngày & tìm việc ở Đức',
+  greet: 'Xin chào{n}! 👋', sod: 'Câu của ngày',
+  stStreak: 'ngày liên tiếp 🔥', stLearned: 'từ đã thuộc', stDue: 'từ cần ôn hôm nay', stChats: 'lượt hội thoại',
+  tVocab: 'Từ vựng', tVocabS: 'Thẻ ghi nhớ có hình & ví dụ', tQuiz: 'Quiz nhanh', tQuizS: 'Đoán từ qua hình, định nghĩa, điền chỗ trống',
+  tTest: 'Test B1/B2', tTestS: 'Ngữ pháp, từ vựng, đọc hiểu', tShadow: 'Shadowing', tShadowS: 'Nghe, nhại lại, so sánh',
+  tChat: 'Nói chuyện với người Đức', tChatS: '5 giọng, 6 tình huống',
+  profile: 'Hồ sơ của bạn', pName: 'Tên', pNamePh: 'Tên của bạn', pGoal: 'Ưu tiên', gAll: 'Cả hai', gAlltag: 'Hằng ngày', gArbeit: 'Việc làm & ứng tuyển',
+  pTarget: 'Số từ mỗi ngày', save: 'Lưu', saved: 'Đã lưu ✔',
+  vTopic: 'Chủ đề', cAll: 'Tất cả', cAlltag: 'Hằng ngày', cArbeit: 'Việc làm', cMine: 'Từ của tôi', vMode: 'Chế độ', mImg: 'Nhìn hình → đoán từ', mDe: 'Nhìn từ Đức → nhớ nghĩa',
+  vLeft: 'Còn {n} thẻ trong lượt này',
+  flipImg: 'Đây là gì bằng tiếng Đức? (bấm để lật)', flipDe: 'Nghĩa là gì? (bấm để lật)',
+  lblDef: 'Giải thích (DE)', lblUse: 'Cách dùng thực tế', lblEx: 'Ví dụ', showVi: '🇻🇳 Hiện tiếng Việt',
+  again: '✗ Chưa nhớ', hard: '~ Hơi nhớ', good: '✓ Nhớ rồi',
+  emptyCat: 'Chưa có từ nào trong mục này. Hãy thêm từ bên dưới. 🙂',
+  allDone: 'Hôm nay bạn đã ôn hết! Mình xáo lại toàn bộ để ôn thêm.', goalReached: '🎉 Bạn đã đạt mục tiêu hôm nay!',
+  addTitle: '➕ Thêm từ của riêng bạn', noNoun: '(không phải danh từ)', phDe: 'Từ tiếng Đức (vd: Bewerbung)', phPl: 'Số nhiều (vd: die Bewerbungen)', phVi: 'Nghĩa tiếng Việt',
+  phE: 'Emoji hình minh hoạ (vd: 📄)', phEx: 'Câu ví dụ tiếng Đức', phExVi: 'Dịch câu ví dụ', phUse: 'Cách dùng hằng ngày (tuỳ chọn)', addBtn: 'Thêm từ', added: 'Đã thêm từ mới ✔',
+  qScore: 'Điểm', qNextBtn: 'Câu khác ↻', qNeed: 'Cần ít nhất 4 từ.',
+  qImg: 'Từ nào khớp với hình và giải thích?', qDef: 'Giải thích này nói về từ nào?', qGap: 'Từ nào còn thiếu trong câu?', qVi: 'Từ tiếng Đức nào có nghĩa là',
+  testTitle: 'Bài test nhỏ B1 / B2', testIntro: 'Bài test ngắn, có giải thích ngay sau mỗi câu. Cuối bài xem kết quả theo trình độ.', testLevel: 'Trình độ', lvlMix: 'B1 + B2 trộn',
+  testType: 'Dạng bài', typeGV: 'Ngữ pháp & từ vựng (10 câu)', typeRead: 'Đọc hiểu', start: '▶ Bắt đầu',
+  testQ: 'Câu {i}/{n}', next: 'Tiếp →', finish: 'Xem kết quả', correct: '✅ Đúng rồi!', wrong: '❌ Chưa đúng.', rightAns: 'Đáp án đúng:',
+  testDone: 'Hoàn thành bài test', score: 'Đúng {s}/{n} câu', again2: '↻ Làm lại', toSetup: 'Bài mới', review: 'Các câu bạn sai',
+  verdict90: 'Rất tốt! Bạn sẵn sàng cho trình độ tiếp theo.', verdict70: 'Tốt! Xem lại các câu sai rồi học tiếp.', verdict50: 'Tạm ổn. Hãy luyện lại các chủ đề bị sai.', verdict0: 'Còn nhiều chỗ để cải thiện. Ôn lại nền tảng rồi thử lại sau.',
+  hist: 'Kết quả gần đây', histNone: 'Chưa làm bài test nào.', catGram: 'Ngữ pháp', catVocab: 'Từ vựng', catRead: 'Đọc hiểu', noWrong: 'Không sai câu nào – tuyệt! 🎉',
+  shAudio: '🎧 Clip âm thanh', shVideo: '🎬 Video của bạn', shRes: '🔗 Nguồn', shClips: 'Clip', shPick: 'Chọn một clip ở bên trái.', shLines: 'câu',
+  shVoice: 'Giọng', shSpeed: 'Tốc độ', shLoop: 'Lặp mỗi câu 3 lần', shShowVi: 'Hiện bản dịch', shHide: 'Che chữ (luyện nghe)',
+  shPlayAll: '▶ Nghe cả đoạn', shShadow: '🎧 Chế độ shadowing', shStop: '⏹ Dừng', shYourTurn: '🎙 Đến lượt bạn!',
+  shHow: 'Chế độ shadowing: bạn nghe một câu rồi nói lại ngay trong khoảng nghỉ. Nút 🎙 cạnh mỗi câu sẽ ghi âm bạn và cho biết từ nào được nhận ra.',
+  shRec: 'Đang ghi âm… bấm lần nữa để kết thúc', shScore: 'Nhận ra: {p}%', shNoSR: 'Trình duyệt này không có nhận dạng giọng nói (dùng Chrome/Edge). Hãy nghe lại bản ghi và tự so sánh.', shMine: 'Bản ghi của bạn:', shHeard: 'Máy nghe được:',
+  micDenied: 'Chưa được phép dùng micro. Hãy cho phép trong trình duyệt.', micNo: 'Trình duyệt không hỗ trợ nhận dạng giọng nói. Hãy dùng Chrome hoặc Edge.',
+  vdSource: 'Chọn video', vdYt: 'Link YouTube', vdLoad: 'Tải', vdFile: 'hoặc file video/âm thanh trên máy', vdEmpty: 'Chưa tải video nào.',
+  vdTrans: 'Transcript', vdTransPh: 'Dán transcript vào đây. Có thể kèm mốc thời gian ở đầu dòng:\n00:05 Hallo und herzlich willkommen!\n00:09 Heute sprechen wir über …', vdApply: 'Áp dụng transcript',
+  vdName: 'Tên', vdNamePh: 'Tên để lưu', vdSave: '💾 Lưu', vdSaved: 'Video đã lưu', vdDel: 'Xoá',
+  vdBack: '⏪ 5 giây', vdFwd: '5 giây ⏩', vdPlay: '⏯', vdSpeed: 'Tốc độ', vdA: 'Đặt A', vdB: 'Đặt B', vdLoop: 'Lặp A–B', vdClr: 'Xoá A/B',
+  vdHint: 'Mẹo: nếu transcript có mốc thời gian, bấm vào dòng sẽ nhảy tới đoạn đó và dòng hiện tại được tô sáng. Nút 🔁 lặp đúng dòng đó.',
+  vdBadUrl: 'Đây không phải link YouTube hợp lệ.', vdYtFail: 'Không tải được YouTube (offline?).', vdNeedVideo: 'Hãy tải video trước.', vdLoadedFile: 'Đã tải file.', vdSavedOk: 'Đã lưu ✔',
+  resNote: 'Mình không kiểm tra trực tiếp các link này từ môi trường của mình. Bạn mở xem rồi đưa video phù hợp vào mục “Video của bạn”.',
+  chStep1: '1. Chọn người nói', chStep2: '2. Chọn tình huống', autoSpeak: 'Tự đọc to câu trả lời', chStart: '▶ Bắt đầu / Làm lại', chPh: 'Viết hoặc nói tiếng Đức…', chSend: 'Gửi', micTitle: 'Nói tiếng Đức',
+  modeAI: '🤖 <b>Chế độ AI</b>: hội thoại tự do, có sửa lỗi.', modeOff: '📜 <b>Chế độ kịch bản offline</b>. Thêm API key ở Cài đặt để trò chuyện tự do.',
+  chIntro: 'Tình huống: {s}. Hãy trả lời bằng tiếng Đức. 🎤 để nói.', chEnd: '🎉 Kết thúc tình huống! Bấm “Bắt đầu / Làm lại” để đổi người nói hoặc tình huống.', chWait: '… đang trả lời …', chErr: '⚠️ Lỗi gọi AI: {e}\nKiểm tra API key/model trong Cài đặt.',
+  chNoteAi: 'AI', chNoteOff: 'kịch bản',
+  tipShort: 'Câu hơi ngắn. Thử nói thành câu đầy đủ (chủ ngữ + động từ + bổ ngữ).', tipAge: 'Tuổi: “Ich bin 30 Jahre alt” (dùng “bin”, thêm “alt”), không dùng “habe”.', tipMoch: '“möchte” có hai chấm trên chữ o.', tipCold: 'Lưu ý: “Mir ist kalt/warm”, nhưng “Ich habe Hunger/Durst”.', tipNoun: 'Danh từ tiếng Đức luôn viết hoa: “{w}”.', tipPunct: 'Nhớ dấu câu ở cuối câu nhé.',
+  sAiTitle: 'Chế độ AI (tuỳ chọn, hội thoại tự do thật)', sAiText: 'Nhập API key của Anthropic để người Đức ảo trả lời tự do, sửa lỗi và đưa mẹo ngắn. Key chỉ lưu trong trình duyệt của bạn. Để trống thì dùng chế độ kịch bản offline.',
+  sKey: 'API key', sModel: 'Model', sSave: 'Lưu', sClear: 'Xoá key', keyDel: 'Đã xoá key',
+  sVoiceTitle: 'Giọng đọc của từng người', sVoiceText: 'Danh sách giọng tiếng Đức phụ thuộc vào trình duyệt/hệ điều hành của bạn. Chọn giọng cho từng nhân vật rồi bấm thử.', sRate: 'Tốc độ chung (×)', noVoices: 'Chưa thấy giọng tiếng Đức. Hãy cài gói giọng tiếng Đức trong hệ điều hành hoặc dùng Chrome/Edge.', tryV: '🔊 Thử',
+  sData: 'Dữ liệu', sReset: 'Xoá toàn bộ tiến độ', resetAsk: 'Xoá toàn bộ tiến độ, từ tự thêm và cài đặt?', noTTS: 'Trình duyệt không hỗ trợ đọc to.',
+  guideHtml: `<h2>Hướng dẫn sử dụng</h2>
+<ol>
+<li><b>Đổi ngôn ngữ:</b> nút <b>DE | VI</b> ở góc phải phía trên. Mặc định là tiếng Đức (học kiểu “ngâm”). Ở chế độ Đức, phần tiếng Việt được ẩn và chỉ hiện khi bấm.</li>
+<li><b>Từ vựng:</b> nhìn hình, đoán từ, lật thẻ rồi tự chấm. “Nhớ rồi” sẽ hiện lại sau 1, 2, 4, 7, 15 ngày.</li>
+<li><b>Quiz:</b> câu hỏi theo hình, định nghĩa và điền chỗ trống.</li>
+<li><b>Test B1/B2:</b> ngữ pháp, từ vựng, đọc hiểu; có giải thích sau mỗi câu và thống kê theo trình độ.</li>
+<li><b>Shadowing:</b> (a) Clip âm thanh với nhiều giọng, đi từng câu, có ghi âm và kiểm tra nhận dạng. (b) Video riêng: dán link YouTube hoặc chọn file, dán transcript, lặp đoạn A–B, đổi tốc độ.</li>
+<li><b>Hội thoại:</b> chọn người nói (giọng) và tình huống, gõ hoặc bấm 🎤 để nói. Các chip gợi ý giúp khi bạn bí.</li>
+</ol>
+<h3>Lưu ý</h3>
+<ul>
+<li>Nhận dạng giọng nói (🎤) chạy tốt nhất trên <b>Chrome / Edge</b>.</li>
+<li>Đây là giọng máy. Trình duyệt không có giọng Bayern thật; “Frau Huber” dùng từ vựng Bayern và, nếu máy có, giọng tiếng Áo (gần Bayern nhất).</li>
+<li><b>Nhúng YouTube</b> hay lỗi nếu bạn mở file bằng cách bấm đúp (file://). Hãy chạy server nhỏ: <code>python -m http.server 8000</code> trong thư mục rồi mở <code>http://localhost:8000</code>. Hoặc chọn video dưới dạng file.</li>
+<li>Tiến độ và API key chỉ lưu trong trình duyệt của bạn (localStorage).</li>
+</ul>`
+}
+};
+
+/* =========================================================
+   i18n2.js – chuỗi mới cho bản 3.0 (ghi đè/ bổ sung i18n.js)
+   ========================================================= */
+Object.assign(I18N.de, {
+  nHome: 'Zuhause', nWords: 'Wörter', setTitle: 'Einstellungen',
+  greet: 'Hallo{n}! 👋', tagline2: 'Lerne ein bisschen jeden Tag – dein Häuschen wächst mit dir.',
+  noticeTxt: 'Du warst {n} Tag(e) weg: −{c} 🪙. Die Blumen vermissen dich 🥀 Lerne kurz, dann blühen sie wieder!', noticeOk: 'Okay!',
+  houseTitle: 'Mein Häuschen', houseProg: '{a} von {b} Teilen gebaut', houseEmpty: 'Sammle 🪙 und kaufe deinen ersten Baustein!',
+  houseWilt: 'Die Blumen sind traurig 🥀 – lerne heute etwas, dann blühen sie wieder!', houseFull: 'Dein Häuschen ist fertig! 🎉',
+  shopTitle: 'Baumarkt', buy: 'Kaufen', built: '✓ gebaut', needCoins: 'Zu wenig 🪙', boughtMsg: '{x} gebaut! 🎉',
+  questsTitle: 'Tagesaufgaben', qWords: 'Wörter richtig tippen', qShadow: 'Sätze nachsprechen', qChat: 'Gesprächsziel erreichen',
+  qBonusLine: 'Alle drei geschafft = +30 🪙 Bonus', qBonusGot: '🎁 Tagesbonus: +30 🪙!', rulesLine: 'Jeder Tag ohne Besuch kostet dich etwas 🪙.',
+  miniTest: '🎓 Mini-Test B1/B2', tBackHome: '← Zurück',
+  wTitle: 'Wörter lernen', wPrompt: 'Welches Wort ist gemeint?', wPh: 'Schreibe das Wort (mit oder ohne Artikel)', wCheck: 'Prüfen',
+  hImg: '🖼 Bild', hEx: '✏️ Beispielsatz', hLet: '🔤 Buchstabe', hShow: '👀 Lösung',
+  wNext: 'Weiter →', wRight: 'Richtig! 🎉', wAlmost: 'Fast! Prüfe die Schreibweise.', wNo: 'Noch nicht. Versuch es nochmal!',
+  wArtOk: 'Artikel richtig: +2 🪙', wArtBad: 'Achtung, der Artikel ist: {a}', wSolution: 'Die Lösung:', wLeft: 'Noch {n} Wörter in dieser Runde',
+  wEmpty: 'In diesem Thema gibt es noch keine Wörter. Füge unten welche hinzu. 🙂',
+  wAddTitle: '➕ Eigenes Wort hinzufügen', phWord: 'Wort (z. B. Bewerbung)', phDef: 'Beschreibung auf Deutsch (dein Tipp)', phEx2: 'Beispielsatz (optional)',
+  phVi2: 'Vietnamesisch (optional)', phEmoji: 'Emoji (optional)', wAddBtn: 'Hinzufügen', wAdded: 'Wort hinzugefügt ✔',
+  chTitle: 'Wähle eine Situation', chGrpAlltag: '🏡 Alltag', chGrpArbeit: '💼 Arbeit', chRole: 'Deine Rolle', chPartner: 'Gesprächspartner', chGoals: 'Ziele',
+  chSpeaker: 'Sprecher / Stimme', chGo: '▶ Los geht’s', chBack: '← Andere Situation',
+  needKey: 'Diese Situation braucht den KI-Modus. Trage zuerst deinen API-Key in den Einstellungen ein.',
+  chOffline: 'Ohne API-Key läuft nur eine einfache Drehbuch-Version dieser Situation.',
+  chKeyNote: '🔑 Für echte Gespräche mit Korrektur brauchst du einen API-Key (Einstellungen). Ohne Key gibt es nur einfache Drehbuch-Versionen von 6 Situationen.', chToSettings: 'Zu den Einstellungen',
+  chIntro: 'Situation: {s}. Sprich oder schreibe auf Deutsch. Erreiche alle Ziele!', chGoalDone: '🎯 Ziel erreicht: {g} (+15 🪙)',
+  chHelp: '💡 Hilfe', chEndBtn: '🏁 Beenden & Feedback', chSummary: 'Dein Feedback', chHelpNone: 'Keine Vorschläge verfügbar.',
+  chPh: 'Auf Deutsch schreiben oder sprechen …',
+  sTitle: 'Einstellungen', sProfile: 'Dein Name', cloudTitle: 'Natürliche Stimmen (optional, experimentell)',
+  cloudText: 'Die Gerätestimmen klingen oft ähnlich. Mit einem OpenAI-API-Key können die Sprecher echte Unterschiede bekommen (Alter, Dialekt, Tempo). Ungetestet: bei Fehlern nutzt die App automatisch die Gerätestimme.',
+  cloudKey: 'OpenAI-API-Key', cloudOn: 'Natürliche Stimmen verwenden', cloudFail: 'Cloud-Stimme fehlgeschlagen – nutze Gerätestimme.',
+  sVoiceText: 'Jeder Sprecher bekommt automatisch eine andere Gerätestimme, plus eigenes Tempo und eigene Tonhöhe. Welche Stimmen es gibt, hängt von deinem Gerät ab. Mehr deutsche Stimmen: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen.',
+  sGuideTitle: 'Anleitung',
+  guideHtml: `<ol>
+<li><b>Zuhause:</b> Hier siehst du dein Häuschen, deine Münzen 🪙 und die Tagesaufgaben. Kaufe Bausteine im Baumarkt.</li>
+<li><b>Wörter:</b> Lies die deutsche Beschreibung und tippe das Wort. Hilfen kosten Münzen. Artikel richtig = Bonus.</li>
+<li><b>Shadowing:</b> Hören, nachsprechen, aufnehmen, vergleichen. Auch mit eigenem Video.</li>
+<li><b>Gespräch:</b> Wähle eine Situation und spiele sie mit der KI. Du bekommst nach jeder Antwort eine Korrektur und am Ende ein Feedback.</li>
+</ol>
+<h3>Wichtig</h3>
+<ul>
+<li>Jeder Tag ohne Besuch kostet dich etwas 🪙 und die Blumen welken. Gebaute Teile bleiben aber immer erhalten.</li>
+<li>Für das KI-Gespräch brauchst du einen Anthropic-API-Key (Einstellungen). Er bleibt nur in deinem Browser.</li>
+<li>Spracherkennung funktioniert am besten in Chrome, Edge oder Safari mit aktiviertem Diktat.</li>
+</ul>`
+});
+Object.assign(I18N.vi, {
+  nHome: 'Nhà', nWords: 'Từ vựng', setTitle: 'Cài đặt',
+  greet: 'Xin chào{n}! 👋', tagline2: 'Mỗi ngày học một chút – ngôi nhà của bạn lớn dần cùng bạn.',
+  noticeTxt: 'Bạn vắng mặt {n} ngày: −{c} 🪙. Hoa nhớ bạn lắm 🥀 Học một chút là hoa nở lại!', noticeOk: 'Ok!',
+  houseTitle: 'Ngôi nhà của tôi', houseProg: 'Đã xây {a}/{b} món', houseEmpty: 'Kiếm 🪙 và mua món đầu tiên nhé!',
+  houseWilt: 'Hoa đang buồn 🥀 – học hôm nay là hoa nở lại!', houseFull: 'Ngôi nhà đã hoàn thiện! 🎉',
+  shopTitle: 'Cửa hàng xây dựng', buy: 'Mua', built: '✓ đã xây', needCoins: 'Chưa đủ 🪙', boughtMsg: 'Đã xây {x}! 🎉',
+  questsTitle: 'Nhiệm vụ hôm nay', qWords: 'Gõ đúng từ', qShadow: 'Nhại lại câu', qChat: 'Đạt mục tiêu hội thoại',
+  qBonusLine: 'Xong cả ba = thưởng +30 🪙', qBonusGot: '🎁 Thưởng ngày: +30 🪙!', rulesLine: 'Mỗi ngày không vào sẽ mất một ít 🪙.',
+  miniTest: '🎓 Mini-test B1/B2', tBackHome: '← Quay lại',
+  wTitle: 'Học từ mới', wPrompt: 'Đây là từ nào?', wPh: 'Gõ từ (có hoặc không kèm der/die/das)', wCheck: 'Kiểm tra',
+  hImg: '🖼 Hình', hEx: '✏️ Câu ví dụ', hLet: '🔤 Chữ cái', hShow: '👀 Đáp án',
+  wNext: 'Tiếp →', wRight: 'Chính xác! 🎉', wAlmost: 'Gần đúng! Kiểm tra lại chính tả.', wNo: 'Chưa đúng. Thử lại nhé!',
+  wArtOk: 'Đúng mạo từ: +2 🪙', wArtBad: 'Chú ý, mạo từ đúng là: {a}', wSolution: 'Đáp án:', wLeft: 'Còn {n} từ trong lượt này',
+  wEmpty: 'Chưa có từ nào trong mục này. Hãy thêm từ bên dưới. 🙂',
+  wAddTitle: '➕ Thêm từ của riêng bạn', phWord: 'Từ (vd: Bewerbung)', phDef: 'Mô tả bằng tiếng Đức (gợi ý cho bạn)', phEx2: 'Câu ví dụ (tuỳ chọn)',
+  phVi2: 'Nghĩa tiếng Việt (tuỳ chọn)', phEmoji: 'Emoji (tuỳ chọn)', wAddBtn: 'Thêm', wAdded: 'Đã thêm từ ✔',
+  chTitle: 'Chọn một tình huống', chGrpAlltag: '🏡 Hằng ngày', chGrpArbeit: '💼 Việc làm', chRole: 'Vai của bạn', chPartner: 'Người đối thoại', chGoals: 'Mục tiêu',
+  chSpeaker: 'Người nói / giọng', chGo: '▶ Bắt đầu', chBack: '← Chọn tình huống khác',
+  needKey: 'Tình huống này cần chế độ AI. Hãy nhập API key trong Cài đặt trước.',
+  chOffline: 'Không có API key thì chỉ có bản kịch bản đơn giản của tình huống này.',
+  chKeyNote: '🔑 Muốn hội thoại thật có sửa lỗi, bạn cần API key (Cài đặt). Không có key thì chỉ có bản kịch bản đơn giản cho 6 tình huống.', chToSettings: 'Đến Cài đặt',
+  chIntro: 'Tình huống: {s}. Hãy nói hoặc viết tiếng Đức. Hoàn thành mọi mục tiêu nhé!', chGoalDone: '🎯 Đạt mục tiêu: {g} (+15 🪙)',
+  chHelp: '💡 Gợi ý', chEndBtn: '🏁 Kết thúc & nhận xét', chSummary: 'Nhận xét của bạn', chHelpNone: 'Không có gợi ý.',
+  chPh: 'Viết hoặc nói tiếng Đức…',
+  sTitle: 'Cài đặt', sProfile: 'Tên của bạn', cloudTitle: 'Giọng tự nhiên (tuỳ chọn, thử nghiệm)',
+  cloudText: 'Giọng của thiết bị thường nghe giống nhau. Với API key của OpenAI, các nhân vật có thể khác nhau thật sự (tuổi, giọng vùng, tốc độ). Chưa được kiểm tra: nếu lỗi, ứng dụng tự quay lại giọng của thiết bị.',
+  cloudKey: 'API key OpenAI', cloudOn: 'Dùng giọng tự nhiên', cloudFail: 'Giọng đám mây lỗi – dùng giọng thiết bị.',
+  sVoiceText: 'Mỗi nhân vật tự động nhận một giọng thiết bị khác nhau, cùng tốc độ và cao độ riêng. Có những giọng nào còn tuỳ thiết bị. Thêm giọng Đức: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói.',
+  sGuideTitle: 'Hướng dẫn',
+  guideHtml: `<ol>
+<li><b>Nhà:</b> xem ngôi nhà, số xu 🪙 và nhiệm vụ hôm nay. Mua bộ phận ở cửa hàng xây dựng.</li>
+<li><b>Từ vựng:</b> đọc mô tả tiếng Đức rồi gõ từ. Dùng gợi ý sẽ tốn xu. Gõ đúng mạo từ được thưởng.</li>
+<li><b>Shadowing:</b> nghe, nhại lại, ghi âm, so sánh. Có cả video riêng.</li>
+<li><b>Hội thoại:</b> chọn một tình huống và nhập vai với AI. Sau mỗi câu có sửa lỗi, cuối buổi có nhận xét tổng hợp.</li>
+</ol>
+<h3>Lưu ý</h3>
+<ul>
+<li>Mỗi ngày không vào sẽ mất một ít 🪙 và hoa héo. Các món đã xây thì luôn được giữ.</li>
+<li>Hội thoại AI cần API key của Anthropic (Cài đặt). Key chỉ nằm trong trình duyệt của bạn.</li>
+<li>Nhận dạng giọng nói chạy tốt nhất trên Chrome, Edge hoặc Safari đã bật Đọc chính tả.</li>
+</ul>`
+});
+
+/* =========================================================
+   DeutschLab 3.0 – „Mein Deutsch-Häuschen“
+   Cần nạp trước: data.js, content.js, content2.js, i18n.js, i18n2.js
+   ========================================================= */
+
+/* ---------- Tiện ích ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('dl_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('dl_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+function floatText(txt) {
+  const el = document.createElement('div'); el.className = 'floaty'; el.textContent = txt;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 1500);
+}
+function confetti() {
+  const set = ['⭐', '🌸', '🍓', '✨', '💖', '🎀', '🧁', '🦋'];
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('span'); s.className = 'conf'; s.textContent = pick(set);
+    s.style.left = (15 + Math.random() * 70) + '%'; s.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+    s.style.animationDelay = (Math.random() * 0.25) + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1900);
+  }
+}
+
+/* ---------- Ngôn ngữ ---------- */
+let lang = store.get('lang', 'de');
+const t = (k, v) => {
+  let s = (I18N[lang] && I18N[lang][k]) ?? I18N.de[k] ?? k;
+  if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
+  return s;
+};
+const tr = o => (typeof o === 'string' ? o : (o && (o[lang] || o.de)) || '');
+
+/* ---------- Trò chơi: xu, nhiệm vụ, ngôi nhà, mất xu khi bỏ ngày ---------- */
+const QUEST = { words: 5, shadow: 2, chat: 1 };
+const BONUS = 30;
+let game = Object.assign({ coins: 0, owned: [], lastVisit: '', daily: { d: '', words: 0, shadow: 0, chat: 0, bonus: false }, wilt: false, notice: null }, store.get('game', {}));
+const saveGame = () => store.set('game', game);
+function todayDaily() {
+  const k = dayKey();
+  if (!game.daily || game.daily.d !== k) game.daily = { d: k, words: 0, shadow: 0, chat: 0, bonus: false };
+  return game.daily;
+}
+const daysBetween = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+function checkDecay() {
+  const k = dayKey(); todayDaily();
+  if (game.lastVisit && game.lastVisit !== k) {
+    const gap = daysBetween(game.lastVisit, k), missed = Math.min(Math.max(gap - 1, 0), 5);
+    if (missed > 0) {
+      let loss = 0;
+      for (let i = 0; i < missed; i++) { const l = Math.min(game.coins, Math.max(5, Math.round(game.coins * 0.08))); game.coins -= l; loss += l; }
+      game.notice = { n: gap - 1, c: loss }; game.wilt = true;
+    }
+  }
+  game.lastVisit = k; saveGame();
+}
+
+let prog = store.get('prog', {});
+const INTERVALS = [0, 1, 2, 4, 7, 15];
+const allWords = () => VOCAB.concat(store.get('custom', []));
+function markStudied() {
+  const days = store.get('days', []), k = dayKey();
+  if (!days.includes(k)) { days.push(k); store.set('days', days.slice(-400)); }
+}
+function streak() {
+  const days = new Set(store.get('days', []));
+  let n = 0; const d = new Date();
+  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function updateHud() { $('#hudCoins').textContent = game.coins; $('#hudStreak').textContent = streak(); }
+
+/* kind: words | shadow | chat | test | misc; opts.goal: tính vào nhiệm vụ hội thoại */
+function award(kind, amount, opts = {}) {
+  const d = todayDaily();
+  if (kind === 'words' && amount > 0) d.words++;
+  if (kind === 'shadow') d.shadow++;
+  if (kind === 'chat' && opts.goal) d.chat++;
+  game.coins += amount; game.wilt = false; markStudied();
+  if (!d.bonus && d.words >= QUEST.words && d.shadow >= QUEST.shadow && d.chat >= QUEST.chat) {
+    d.bonus = true; game.coins += BONUS; toast(t('qBonusGot')); confetti();
+  }
+  saveGame(); updateHud();
+  if (amount > 0) floatText('+' + amount + ' 🪙');
+  if ($('#tab-home').classList.contains('active')) renderHome();
+}
+
+/* ---------- Điều hướng ---------- */
+function go(tab) {
+  $$('.tab').forEach(x => x.classList.toggle('active', x.id === 'tab-' + tab));
+  $$('#nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  window.scrollTo({ top: 0 });
+  if (tab === 'home') renderHome();
+  if (tab === 'words' && !W.cur) wNewQueue();
+  if (tab === 'test') renderTestHistory();
+  if (tab === 'settings') renderSettings();
+  if (tab === 'chat') renderChatViews();
+  if (tab !== 'shadow') stopAll();
+}
+$$('#nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
+$$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+
+/* =========================================================
+   NHÀ (home)
+   ========================================================= */
+function houseSvg() {
+  const o = new Set(game.owned), em = (c, x, y, sz) => `<text x="${x}" y="${y}" font-size="${sz}">${c}</text>`;
+  let s = '<svg viewBox="0 0 400 300" class="house" role="img" aria-label="Haus"><defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6EBFF"/><stop offset="1" stop-color="#FFF1F6"/></linearGradient></defs><rect width="400" height="300" fill="url(#skyg)"/>';
+  if (o.has('rainbow')) s += em('🌈', 250, 112, 90);
+  if (o.has('sun')) s += em('☀️', 322, 62, 46);
+  if (o.has('cloud')) s += em('☁️', 40, 72, 54);
+  s += '<ellipse cx="200" cy="292" rx="270" ry="62" fill="#CFF3E2"/><ellipse cx="200" cy="302" rx="230" ry="40" fill="#BDEBD3"/>';
+  if (o.has('tree')) s += em('🌳', 18, 256, 84);
+  if (o.has('chimney')) s += '<rect x="246" y="96" width="22" height="46" rx="4" fill="#E9C3D3"/>';
+  if (o.has('walls')) s += '<rect x="120" y="150" width="160" height="102" rx="8" fill="#FFE3CF" stroke="#fff" stroke-width="4"/>';
+  if (o.has('roof')) s += '<polygon points="104,156 200,84 296,156" fill="#F9B5C8" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>';
+  if (o.has('window')) [138, 226].forEach(x => { s += `<rect x="${x}" y="176" width="36" height="34" rx="7" fill="#CDE7FF" stroke="#fff" stroke-width="3"/><path d="M${x + 18} 176v34M${x} 193h36" stroke="#fff" stroke-width="3"/>`; });
+  if (o.has('door')) s += '<rect x="184" y="196" width="32" height="56" rx="15" fill="#C9B8F0" stroke="#fff" stroke-width="3"/><circle cx="208" cy="226" r="3" fill="#fff"/>';
+  if (o.has('lantern')) s += em('🏮', 152, 232, 22);
+  if (o.has('fence')) {
+    for (let i = 0; i < 4; i++) s += `<rect x="${330 + i * 16}" y="226" width="10" height="38" rx="4" fill="#fff" stroke="#E7D8F5" stroke-width="2"/>`;
+    for (let i = 0; i < 5; i++) s += `<rect x="${12 + i * 17}" y="236" width="10" height="34" rx="4" fill="#fff" stroke="#E7D8F5" stroke-width="2"/>`;
+  }
+  if (o.has('flowers')) for (let i = 0; i < 6; i++) s += em(game.wilt ? '🥀' : ['🌷', '🌸', '🌼'][i % 3], 126 + i * 24, 272, 22);
+  if (o.has('mailbox')) s += em('📮', 290, 254, 30);
+  if (o.has('cat')) s += em('🐱', 258, 274, 26);
+  if (o.has('balloons')) s += em('🎈', 80, 176, 30);
+  if (o.has('butterfly')) s += em('🦋', 108, 214, 20);
+  return s + '</svg>';
+}
+function renderHome() {
+  const prof = store.get('profile', { name: '' });
+  $('#greet').textContent = t('greet', { n: prof.name ? ', ' + prof.name : '' });
+  const nb = $('#notice');
+  if (game.notice) { nb.hidden = false; nb.innerHTML = `<span class="stk">🥀</span><span>${esc(t('noticeTxt', { n: game.notice.n, c: game.notice.c }))}</span><button class="btn small" id="noticeOk">${esc(t('noticeOk'))}</button>`; $('#noticeOk').onclick = () => { game.notice = null; saveGame(); renderHome(); }; }
+  else nb.hidden = true;
+
+  $('#houseBox').innerHTML = houseSvg();
+  const n = game.owned.length, full = n >= ITEMS.length;
+  $('#houseCap').textContent = full ? t('houseFull') : (game.wilt && game.owned.includes('flowers') ? t('houseWilt') : (n ? t('houseProg', { a: n, b: ITEMS.length }) : t('houseEmpty')));
+
+  const d = todayDaily();
+  const q = [['📖', 'qWords', d.words, QUEST.words], ['🎧', 'qShadow', d.shadow, QUEST.shadow], ['💬', 'qChat', d.chat, QUEST.chat]];
+  $('#questBox').innerHTML = q.map(([e, k, c, m]) => `<div class="quest ${c >= m ? 'ok' : ''}"><span class="stk">${e}</span><div><b>${esc(t(k))}</b><div class="bar"><i style="width:${Math.min(100, c / m * 100)}%"></i></div></div><span class="cnt">${c >= m ? '✅' : Math.min(c, m) + '/' + m}</span></div>`).join('')
+    + `<p class="muted">${esc(t('qBonusLine'))}${d.bonus ? ' ✅' : ''}<br>${esc(t('rulesLine'))}</p>`;
+
+  $('#shopBox').innerHTML = ITEMS.slice().sort((a, b) => a.cost - b.cost).map(it => {
+    const own = game.owned.includes(it.id), can = game.coins >= it.cost;
+    return `<div class="item ${own ? 'own' : ''}"><span class="stk">${it.e}</span><b>${esc(tr(it.n))}</b>
+      ${own ? `<span class="muted">${esc(t('built'))}</span>` : `<button class="btn small ${can ? '' : 'ghost'}" data-buy="${it.id}" ${can ? '' : 'disabled'}>${can ? esc(t('buy')) + ' · ' + it.cost + ' 🪙' : it.cost + ' 🪙'}</button>`}</div>`;
+  }).join('');
+  $$('#shopBox [data-buy]').forEach(b => b.onclick = () => buyItem(b.dataset.buy));
+  updateHud();
+}
+function buyItem(id) {
+  const it = ITEMS.find(x => x.id === id);
+  if (!it || game.owned.includes(id)) return;
+  if (game.coins < it.cost) { toast(t('needCoins')); return; }
+  game.coins -= it.cost; game.owned.push(id); saveGame();
+  toast(t('boughtMsg', { x: tr(it.n) })); confetti(); renderHome();
+}
+
+/* =========================================================
+   GIỌNG NÓI – mỗi nhân vật một giọng khác nhau
+   ========================================================= */
+const synth = window.speechSynthesis;
+const deVoices = () => (synth ? synth.getVoices() : []).filter(v => v.lang.toLowerCase().startsWith('de'));
+const MALE_RE = /markus|martin|yannick|stefan|hans|conrad|jonas|killian|reed|daniel|thomas|viktor|male|männ/i;
+function autoVoices() {
+  const vs = deVoices(); if (!vs.length) return {};
+  const males = vs.filter(v => MALE_RE.test(v.name)), fem = vs.filter(v => !MALE_RE.test(v.name));
+  const at = vs.find(v => /de[-_]AT/i.test(v.lang));
+  const g = (arr, i) => arr.length ? arr[Math.min(i, arr.length - 1)] : vs[0];
+  return {
+    weber: g(males, 0), opa: males.length > 1 ? males[1] : g(males, 0),
+    huber: at || g(fem, 0), lena: fem.length > 1 ? fem[1] : g(fem, 0), anna: fem.length > 2 ? fem[2] : (fem.length > 1 ? fem[0] : g(fem, 0))
+  };
+}
+function pickVoice(p) {
+  const vs = deVoices(); if (!vs.length) return null;
+  const saved = store.get('voice_' + p.id, '');
+  return vs.find(x => x.voiceURI === saved) || autoVoices()[p.id] || vs[0];
+}
+function makeUtter(text, p, rateMul) {
+  p = p || DEFAULT_VOICE;
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE';
+  const v = pickVoice(p); if (v) { u.voice = v; u.lang = v.lang; }
+  u.rate = Math.min(2, Math.max(0.3, (p.rate || 1) * (rateMul || 1) * store.get('rateMul', 1)));
+  u.pitch = Math.min(2, Math.max(0, p.pitch || 1));
+  return u;
+}
+/* Giọng đám mây (tuỳ chọn, chưa kiểm tra): OpenAI gpt-4o-mini-tts với chỉ dẫn phong cách */
+const ttsAudio = new Audio(); let cloudTok = 0;
+const cloudOn = () => !!store.get('cloudOn', false) && !!store.get('okey', '');
+function stopSpeech() { synth && synth.cancel(); try { ttsAudio.pause(); } catch (e) {} cloudTok++; }
+async function playCloud(text, p, rateMul) {
+  const tok = ++cloudTok;
+  const r = await fetch('https://api.openai.com/v1/audio/speech', {
+    method: 'POST', headers: { 'Authorization': 'Bearer ' + store.get('okey', ''), 'content-type': 'application/json' },
+    body: JSON.stringify({ model: 'gpt-4o-mini-tts', voice: p.cloudVoice, input: text, instructions: p.cloudStyle, response_format: 'mp3' })
+  });
+  if (!r.ok) throw new Error('TTS ' + r.status);
+  const blob = await r.blob(); if (tok !== cloudTok) return 0;
+  return new Promise(res => {
+    const t0 = Date.now(); ttsAudio.src = URL.createObjectURL(blob);
+    ttsAudio.playbackRate = Math.min(2, Math.max(0.5, (rateMul || 1) * store.get('rateMul', 1)));
+    ttsAudio.onended = ttsAudio.onerror = () => res(Date.now() - t0);
+    ttsAudio.play().catch(() => res(0));
+  });
+}
+function browserSay(text, p, rateMul) {
+  return new Promise(res => {
+    if (!synth) { res(0); return; }
+    synth.cancel(); const u = makeUtter(text, p, rateMul), t0 = Date.now();
+    u.onend = u.onerror = () => res(Date.now() - t0); synth.speak(u);
+  });
+}
+function speak(text, p) {
+  stopSpeech();
+  if (cloudOn() && p && p.cloudVoice) { playCloud(text, p, 1).catch(() => { toast(t('cloudFail')); browserSay(text, p, 1); }); return; }
+  if (!synth) { toast(t('noTTS')); return; }
+  synth.speak(makeUtter(text, p));
+}
+function sayAsync(text, p, rateMul) {
+  stopSpeech();
+  if (cloudOn() && p && p.cloudVoice) return playCloud(text, p, rateMul).catch(() => { toast(t('cloudFail')); return browserSay(text, p, rateMul); });
+  return browserSay(text, p, rateMul);
+}
+if (synth) synth.onvoiceschanged = () => { if ($('#tab-settings').classList.contains('active')) renderSettings(); };
+/* iPad/Safari: cần "mở khoá" âm thanh bằng một lần chạm */
+let primed = false;
+addEventListener('pointerdown', () => {
+  if (primed) return; primed = true;
+  try { ttsAudio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA='; ttsAudio.play().catch(() => {}); } catch (e) {}
+  try { if (synth) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch (e) {}
+});
+
+/* Nhận dạng giọng nói cho ô chat */
+let micRec = null;
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast(t('micNo')); return; }
+  if (micRec) { micRec.stop(); return; }
+  stopSpeech();
+  micRec = new SR(); micRec.lang = 'de-DE'; micRec.interimResults = true; micRec.continuous = false;
+  const btn = $('#micBtn'); btn.classList.add('rec');
+  micRec.onresult = e => { $('#chatText').value = [...e.results].map(r => r[0].transcript).join(''); };
+  micRec.onerror = e => { toast(e.error === 'not-allowed' ? t('micDenied') : 'Mic: ' + e.error); };
+  micRec.onend = () => { micRec = null; btn.classList.remove('rec'); };
+  try { micRec.start(); } catch (e) { micRec = null; btn.classList.remove('rec'); }
+}
+$('#micBtn').onclick = toggleMic;
+
+/* =========================================================
+   TỪ VỰNG – tự gõ từ theo mô tả tiếng Đức
+   ========================================================= */
+const W = { cat: 'all', queue: [], cur: null, hints: { img: false, ex: false, letters: 0 }, attempts: 0, done: false, shown: false };
+const artBadge = a => a ? `<span class="art ${a}">${a}</span>` : '';
+const fold = s => String(s).toLowerCase().trim().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ');
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+const gapEx = w => (w.ex && w.ex.includes(w.de)) ? w.ex.replace(w.de, '_____') : (w.ex || '');
+const wordPool = () => allWords().filter(x => W.cat === 'all' || x.cat === W.cat);
+
+function wNewQueue() {
+  const now = Date.now(), ws = wordPool();
+  const due = ws.filter(x => !prog[x.de] || prog[x.de].due <= now);
+  if (!due.length && ws.length) toast(t('allDone'));
+  W.queue = shuffle(due.length ? due : ws); wNext(true);
+}
+function wNext(first) {
+  if (!first) W.queue.shift();
+  if (!W.queue.length) { if (!wordPool().length) { W.cur = null; renderWord(); return; } wNewQueue(); return; }
+  W.cur = W.queue[0]; W.hints = { img: false, ex: false, letters: 0 }; W.attempts = 0; W.done = false; W.shown = false;
+  renderWord();
+}
+function renderWCats() {
+  $('#wCats').innerHTML = [['all', 'cAll'], ['alltag', 'cAlltag'], ['arbeit', 'cArbeit'], ['mine', 'cMine']]
+    .map(([c, k]) => `<button class="chipbtn ${W.cat === c ? 'on' : ''}" data-c="${c}">${esc(t(k))}</button>`).join('');
+  $$('#wCats button').forEach(b => b.onclick = () => { W.cat = b.dataset.c; renderWCats(); wNewQueue(); });
+}
+function patternOf(w) {
+  const r = W.hints.letters;
+  return [...w.de].map((ch, i) => ch === ' ' ? '&nbsp;&nbsp;' : (i < r ? esc(ch) : '_')).join(' ');
+}
+function renderWord() {
+  const box = $('#wBox'), w = W.cur;
+  $('#wLeft').textContent = W.queue.length ? t('wLeft', { n: W.queue.length }) : '';
+  if (!w) { box.innerHTML = `<div class="card center">${esc(t('wEmpty'))}</div>`; return; }
+  const desc = w.def || gapEx(w) || w.vi;
+  box.innerHTML = `<div class="card wcard">
+    <div class="stk big">${W.hints.img ? esc(w.e || '❓') : '❓'}</div>
+    <small class="muted">${esc(t('wPrompt'))}</small>
+    <div class="wdef">${esc(desc)}</div>
+    ${W.hints.ex && w.ex ? `<div class="wex">✏️ ${esc(gapEx(w))}</div>` : ''}
+    <div class="pattern">${patternOf(w)}</div>
+    <div class="wrow"><input id="wIn" placeholder="${esc(t('wPh'))}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" id="wCheck">${esc(t('wCheck'))}</button></div>
+    <div class="hintbar">
+      <button class="chipbtn" id="hImg" ${W.hints.img ? 'disabled' : ''}>${esc(t('hImg'))}</button>
+      <button class="chipbtn" id="hEx" ${W.hints.ex || !w.ex ? 'disabled' : ''}>${esc(t('hEx'))}</button>
+      <button class="chipbtn" id="hLet" ${W.hints.letters >= w.de.length - 1 ? 'disabled' : ''}>${esc(t('hLet'))}</button>
+      <button class="chipbtn" id="hShow">${esc(t('hShow'))}</button>
+    </div><div id="wFb"></div></div>`;
+  const inp = $('#wIn');
+  $('#wCheck').onclick = submitWord;
+  inp.onkeydown = e => { if (e.key === 'Enter') submitWord(); };
+  $('#hImg').onclick = () => { W.hints.img = true; keepAndRender(); };
+  $('#hEx').onclick = () => { W.hints.ex = true; keepAndRender(); };
+  $('#hLet').onclick = () => { W.hints.letters++; keepAndRender(); };
+  $('#hShow').onclick = () => { W.shown = true; finishWord(0, false); };
+}
+function keepAndRender() { const v = $('#wIn') ? $('#wIn').value : ''; renderWord(); $('#wIn').value = v; $('#wIn').focus(); }
+function parseAnswer(s) { s = s.trim(); const m = s.match(/^(der|die|das)\s+(.+)$/i); return m ? { art: m[1].toLowerCase(), word: m[2] } : { art: '', word: s }; }
+function submitWord() {
+  if (W.done) return;
+  const raw = $('#wIn').value; if (!raw.trim()) return;
+  const a = parseAnswer(raw), w = W.cur; W.attempts++;
+  if (fold(a.word) === fold(w.de)) {
+    const hintCost = (W.hints.img ? 3 : 0) + (W.hints.ex ? 2 : 0) + Math.min(W.hints.letters, 3);
+    let pts = Math.max(3, 10 - hintCost - (W.attempts - 1)), artMsg = '';
+    if (w.art && a.art) { if (a.art === w.art) { pts += 2; artMsg = t('wArtOk'); } else artMsg = t('wArtBad', { a: w.art }); }
+    const clean = W.attempts === 1 && hintCost <= 2;
+    const p = prog[w.de] || { box: 0, due: 0 };
+    if (clean) { p.box = Math.min(p.box + 1, INTERVALS.length - 1); p.due = Date.now() + INTERVALS[p.box] * 86400000; }
+    else { p.due = Date.now() + 86400000; }
+    prog[w.de] = p; store.set('prog', prog);
+    finishWord(pts, true, artMsg);
+  } else {
+    const close = lev(fold(a.word), fold(w.de)) <= 2;
+    const fb = $('#wFb'); fb.innerHTML = `<div class="fbbox bad shake">${esc(t(close ? 'wAlmost' : 'wNo'))}</div>`;
+    $('#wIn').focus();
+  }
+}
+function finishWord(pts, ok, artMsg) {
+  const w = W.cur; W.done = true;
+  if (!ok) { const p = prog[w.de] || { box: 0, due: 0 }; p.box = 0; p.due = Date.now() + 60000; prog[w.de] = p; store.set('prog', prog); }
+  const vi = lang === 'vi', hide = vi ? '' : ' vhide';
+  $('#wBox').innerHTML = `<div class="card wcard done">
+    <div class="stk big">${esc(w.e || '⭐')}</div>
+    ${ok ? `<div class="wright">${esc(t('wRight'))}</div>` : `<small class="muted">${esc(t('wSolution'))}</small>`}
+    <div class="wans">${artBadge(w.art)}${esc(w.de)} <button class="speak" id="wSp">🔊</button></div>
+    ${w.pl ? `<div class="muted">${esc(w.pl)}</div>` : ''}
+    <div class="vi${hide}"><b>${esc(w.vi || '')}</b></div>
+    ${w.ex ? `<div class="ex">${esc(w.ex)} <button class="speak" id="wSpE">🔊</button><i class="vi${hide}">${esc(w.exVi || '')}</i></div>` : ''}
+    ${(w.useDe || w.use) ? `<div class="muted">${esc(vi ? (w.use || w.useDe) : (w.useDe || w.use))}</div>` : ''}
+    ${artMsg ? `<div class="fbbox good">${esc(artMsg)}</div>` : ''}
+    ${vi || !w.vi ? '' : `<button class="btn ghost small" id="wShowVi">${esc(t('showVi'))}</button>`}
+    <button class="btn" id="wNext">${esc(t('wNext'))}</button></div>`;
+  $('#wSp').onclick = () => speak((w.art ? w.art + ' ' : '') + w.de);
+  if ($('#wSpE')) $('#wSpE').onclick = () => speak(w.ex);
+  if ($('#wShowVi')) $('#wShowVi').onclick = () => { $$('#wBox .vi').forEach(x => x.classList.remove('vhide')); $('#wShowVi').remove(); };
+  $('#wNext').onclick = () => { if (!ok) W.queue.push(w); wNext(); };
+  speak((w.art ? w.art + ' ' : '') + w.de);
+  if (ok) { confetti(); award('words', pts); }
+}
+$('#wAdd').onsubmit = e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target).entries());
+  const list = store.get('custom', []);
+  list.push({ de: f.de.trim(), art: f.art, pl: '', vi: f.vi || '', e: f.e || '📝', cat: 'mine', def: f.def.trim(), use: '', useDe: '', ex: f.ex || '', exVi: '' });
+  store.set('custom', list); e.target.reset(); toast(t('wAdded'));
+  if (['mine', 'all'].includes(W.cat)) wNewQueue();
+};
+
+/* =========================================================
+   TEST B1/B2
+   ========================================================= */
+let T = null;
+const catName = c => t(c === 'gram' ? 'catGram' : c === 'vocab' ? 'catVocab' : 'catRead');
+function renderTestHistory() {
+  const h = store.get('thist', []);
+  $('#tHistory').innerHTML = h.length
+    ? '<div class="hist">' + h.slice(-6).reverse().map(x => `<div class="hrow"><span>${esc(x.d)}</span><span>${esc(x.lvl)} · ${esc(x.type === 'read' ? t('catRead') : t('catGram') + '/' + t('catVocab'))}</span><b>${x.s}/${x.n}</b></div>`).join('') + '</div>'
+    : `<p class="muted">${esc(t('histNone'))}</p>`;
+}
+function startTest() {
+  const lvl = $('#tLevel').value, type = $('#tType').value;
+  let items = [];
+  if (type === 'gv') {
+    items = shuffle(TESTS.filter(q => lvl === 'mix' || q.lvl === lvl)).slice(0, 10);
+  } else {
+    READ.filter(r => lvl === 'mix' || r.lvl === lvl).forEach(r => r.qs.forEach(q => items.push({ ...q, lvl: r.lvl, cat: 'read', text: r.text, title: r.title })));
+  }
+  if (!items.length) return;
+  items = items.map(q => ({ ...q, opts: shuffle(q.o.map((x, i) => ({ x, ok: i === q.a }))) }));
+  T = { items, i: 0, score: 0, wrong: [], lvl, type, by: {} };
+  $('#testSetup').hidden = true; $('#testRun').hidden = false;
+  renderQuestion();
+}
+function renderQuestion() {
+  const q = T.items[T.i], box = $('#testRun'), pct = Math.round(T.i / T.items.length * 100);
+  box.innerHTML = `
+    <div class="toolbar"><b>${esc(t('testQ', { i: T.i + 1, n: T.items.length }))}</b><span class="pill">${q.lvl}</span><span class="pill alt">${esc(catName(q.cat))}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    ${q.text ? `<div class="passage"><b>${esc(q.title || '')}</b><br>${esc(q.text)}</div>` : ''}
+    <div class="q" style="margin:14px 0;font-size:1.15rem">${esc(q.q).replace('___', '<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</div>
+    <div class="opts">${q.opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.x)}</button>`).join('')}</div>
+    <div id="tFb"></div>`;
+  $$('#testRun .opt').forEach(b => b.onclick = () => answerQuestion(+b.dataset.i));
+}
+function answerQuestion(i) {
+  const q = T.items[T.i]; if (q.done) return; q.done = true;
+  const ok = q.opts[i].ok, right = q.opts.find(o => o.ok).x;
+  const k = q.lvl + '|' + q.cat; T.by[k] = T.by[k] || { s: 0, n: 0 }; T.by[k].n++;
+  if (ok) { T.score++; T.by[k].s++; } else T.wrong.push({ q, picked: q.opts[i].x, right });
+  $$('#testRun .opt').forEach((b, idx) => { if (q.opts[idx].ok) b.classList.add('ok'); else if (idx === i) b.classList.add('no'); });
+  const last = T.i === T.items.length - 1;
+  $('#tFb').innerHTML = `<div class="fbbox ${ok ? 'good' : 'bad'}"><b>${esc(ok ? t('correct') : t('wrong'))}</b>
+    ${ok ? '' : `<div>${esc(t('rightAns'))} <b>${esc(right)}</b></div>`}
+    <div>${esc(q.de)}</div>${lang === 'vi' ? `<div class="muted">${esc(q.vi)}</div>` : `<button class="btn ghost small" id="tVi">${esc(t('showVi'))}</button>`}</div>
+    <div style="margin-top:12px"><button class="btn" id="tNext">${esc(last ? t('finish') : t('next'))}</button></div>`;
+  const tv = $('#tVi'); if (tv) tv.onclick = () => { tv.outerHTML = `<div class="muted">${esc(q.vi)}</div>`; };
+  $('#tNext').onclick = () => { if (last) finishTest(); else { T.i++; renderQuestion(); } };
+  award('test', ok ? 5 : 0);
+}
+function finishTest() {
+  const n = T.items.length, s = T.score, p = Math.round(s / n * 100);
+  const verdict = p >= 90 ? 'verdict90' : p >= 70 ? 'verdict70' : p >= 50 ? 'verdict50' : 'verdict0';
+  const h = store.get('thist', []);
+  h.push({ d: new Date().toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'de-DE'), lvl: T.lvl === 'mix' ? 'B1+B2' : T.lvl, type: T.type, s, n }); store.set('thist', h.slice(-20));
+  const rows = Object.keys(T.by).sort().map(k => { const [l, c] = k.split('|'), v = T.by[k]; const w = Math.round(v.s / v.n * 100);
+    return `<div class="brow"><span>${l} · ${esc(catName(c))}</span><div class="bar"><i style="width:${w}%"></i></div><b>${v.s}/${v.n}</b></div>`; }).join('');
+  const wrongHtml = T.wrong.length ? T.wrong.map(w => `<div class="fbbox bad"><div>${esc(w.q.q)}</div>
+      <div>✗ ${esc(w.picked)} → ✓ <b>${esc(w.right)}</b></div><div class="muted">${esc(lang === 'vi' ? w.q.vi : w.q.de)}</div></div>`).join('') : `<p>${esc(t('noWrong'))}</p>`;
+  $('#testRun').innerHTML = `<h2>${esc(t('testDone'))}</h2>
+    <div class="big-score">${esc(t('score', { s, n }))} <small>(${p} %)</small></div>
+    <p>${esc(t(verdict))}</p>${rows}
+    <h3>${esc(t('review'))}</h3>${wrongHtml}
+    <div class="form-row" style="margin-top:14px"><button class="btn" id="tAgain">${esc(t('again2'))}</button><button class="btn ghost" id="tBack">${esc(t('toSetup'))}</button></div>`;
+  $('#tAgain').onclick = startTest;
+  $('#tBack').onclick = () => { T = null; $('#testRun').hidden = true; $('#testSetup').hidden = false; renderTestHistory(); };
+}
+$('#tStart').onclick = startTest;
+
+let lastShadowScore = 100;
+/* =========================================================
+   SHADOWING – clip âm thanh
+   ========================================================= */
+const sh = { clip: null, run: 0, voice: 'weber', rate: 1, loop: false, showVi: false, hide: false };
+$$('.sub').forEach(b => b.onclick = () => {
+  $$('.sub').forEach(x => x.classList.toggle('active', x === b));
+  $$('.subpane').forEach(p => p.classList.toggle('active', p.id === 'sub-' + b.dataset.sub));
+  stopAll();
+});
+function renderClipList() {
+  const box = $('#clipList'); box.innerHTML = '';
+  CLIPS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'persona' + (sh.clip && sh.clip.id === c.id ? ' sel' : '');
+    b.innerHTML = `<span class="em">${c.emoji}</span><span><b>${esc(tr(c.title))}</b><small>${c.lvl} · ${c.lines.length} ${esc(t('shLines'))}</small></span>`;
+    b.onclick = () => { stopAll(); sh.clip = c; sh.voice = c.voice; renderClipList(); renderClipPanel(); };
+    box.appendChild(b);
+  });
+}
+function wordsHtml(s) { return s.split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(' '); }
+function renderClipPanel() {
+  const p = $('#clipPanel');
+  if (!sh.clip) { p.innerHTML = `<p class="muted">${esc(t('shPick'))}</p>`; return; }
+  const c = sh.clip;
+  p.innerHTML = `<h2>${c.emoji} ${esc(tr(c.title))} <span class="pill">${c.lvl}</span></h2>
+    <div class="form-row">
+      <label><span>${esc(t('shVoice'))}</span><select id="shVoice">${PERSONAS.map(x => `<option value="${x.id}" ${x.id === sh.voice ? 'selected' : ''}>${x.emoji} ${esc(x.name)} – ${esc(tr(x.tag))}</option>`).join('')}</select></label>
+      <label><span>${esc(t('shSpeed'))}</span><select id="shRate">${[0.6, 0.8, 1, 1.2].map(r => `<option value="${r}" ${r === sh.rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>
+    </div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="shLoop" ${sh.loop ? 'checked' : ''}><span>${esc(t('shLoop'))}</span></label>
+      <label class="check"><input type="checkbox" id="shVi" ${sh.showVi ? 'checked' : ''}><span>${esc(t('shShowVi'))}</span></label>
+      <label class="check"><input type="checkbox" id="shHide" ${sh.hide ? 'checked' : ''}><span>${esc(t('shHide'))}</span></label>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="shPlayAll">${esc(t('shPlayAll'))}</button>
+      <button class="btn ghost" id="shShadow">${esc(t('shShadow'))}</button>
+      <button class="btn ghost" id="shStop">${esc(t('shStop'))}</button>
+    </div>
+    <p class="muted">${esc(t('shHow'))}</p>
+    <div id="shLines">${c.lines.map((l, i) => `
+      <div class="sline" data-i="${i}">
+        <span class="n">${i + 1}</span>
+        <div class="stext">
+          <div class="de${sh.hide ? ' blur' : ''}">${wordsHtml(l.de)}</div>
+          <div class="vi${sh.showVi ? '' : ' vhide'}">${esc(l.vi)}</div>
+          <div class="turn">${esc(t('shYourTurn'))}</div>
+          <div class="fb" id="fb${i}"></div>
+        </div>
+        <div class="sbtn"><button data-act="play" title="▶">▶</button><button data-act="rec" title="🎙">🎙</button></div>
+      </div>`).join('')}</div>`;
+  $('#shVoice').onchange = e => { sh.voice = e.target.value; };
+  $('#shRate').onchange = e => { sh.rate = +e.target.value; };
+  $('#shLoop').onchange = e => { sh.loop = e.target.checked; };
+  $('#shVi').onchange = e => { sh.showVi = e.target.checked; $$('#shLines .vi').forEach(x => x.classList.toggle('vhide', !sh.showVi)); };
+  $('#shHide').onchange = e => { sh.hide = e.target.checked; $$('#shLines .de').forEach(x => x.classList.toggle('blur', sh.hide)); };
+  $('#shPlayAll').onclick = () => playSeq(0, 'all');
+  $('#shShadow').onclick = () => playSeq(0, 'shadow');
+  $('#shStop').onclick = stopAll;
+  $('#shLines').onclick = ev => {
+    const btn = ev.target.closest('button[data-act]'); if (!btn) return;
+    const i = +btn.closest('.sline').dataset.i;
+    if (btn.dataset.act === 'play') playSeq(i, 'line'); else recLine(i);
+  };
+}
+const sleep = (ms, run) => new Promise(r => { const t0 = Date.now(); const iv = setInterval(() => { if (sh.run !== run || Date.now() - t0 >= ms) { clearInterval(iv); r(); } }, 80); });
+function hl(i, turn) {
+  $$('#shLines .sline').forEach(el => { const on = +el.dataset.i === i; el.classList.toggle('now', on); el.classList.toggle('yourturn', on && !!turn); if (on) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+}
+function stopAll() { sh.run++; stopSpeech(); if (typeof hl === 'function' && $('#shLines')) hl(-1); }
+async function playSeq(start, mode) {
+  if (!synth && !cloudOn()) { toast(t('noTTS')); return; }
+  if (recS) finishRec();
+  const run = ++sh.run; stopSpeech();
+  const c = sh.clip, p = PERSONAS.find(x => x.id === sh.voice) || PERSONAS[0];
+  const end = mode === 'line' ? start + 1 : c.lines.length, reps = sh.loop ? 3 : 1;
+  for (let i = start; i < end; i++) {
+    for (let r = 0; r < reps; r++) {
+      if (sh.run !== run) return;
+      hl(i, false);
+      const d = await sayAsync(c.lines[i].de, p, sh.rate);
+      if (sh.run !== run) return;
+      if (mode === 'shadow') { hl(i, true); await sleep(d * 1.3 + 900, run); if (sh.run !== run) return; }
+      else if (reps > 1) await sleep(500, run);
+    }
+    if (mode === 'all') await sleep(350, run);
+  }
+  if (sh.run === run) hl(-1);
+}
+
+/* Ghi âm + so khớp từ */
+let recS = null;
+const normTok = w => w.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
+function diffWords(target, said) {
+  const tok = target.split(/\s+/), a = tok.map(normTok), b = said.split(/\s+/).map(normTok).filter(Boolean);
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+  const ok = new Array(a.length).fill(false); let i = a.length, j = b.length;
+  while (i > 0 && j > 0) { if (a[i - 1] === b[j - 1]) { ok[i - 1] = true; i--; j--; } else if (dp[i - 1][j] >= dp[i][j - 1]) i--; else j--; }
+  return { tok, ok, p: Math.round(ok.filter(Boolean).length / a.length * 100) };
+}
+async function recLine(i) {
+  if (recS) { const same = recS.i === i; finishRec(); if (same) return; return; }
+  stopAll();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast(t('micDenied')); return; }
+  const rs = { i, stream, chunks: [], said: '', mrDone: true, srDone: true, finished: false };
+  if (window.MediaRecorder) {
+    try {
+      rs.mr = new MediaRecorder(stream); rs.mrDone = false;
+      rs.mr.ondataavailable = e => { if (e.data.size) rs.chunks.push(e.data); };
+      rs.mr.onstop = () => { rs.mrDone = true; maybeDone(rs); };
+      rs.mr.start();
+    } catch (e) { rs.mr = null; rs.mrDone = true; }
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    try {
+      const r = new SR(); r.lang = 'de-DE'; r.interimResults = false; r.continuous = false; rs.srDone = false;
+      r.onresult = e => { rs.said = [...e.results].map(x => x[0].transcript).join(' '); };
+      r.onerror = () => {};
+      r.onend = () => { rs.srDone = true; if (rs.mr && rs.mr.state !== 'inactive') rs.mr.stop(); else maybeDone(rs); };
+      r.start(); rs.sr = r;
+    } catch (e) { rs.sr = null; rs.srDone = true; }
+  }
+  recS = rs;
+  const line = $(`#shLines .sline[data-i="${i}"]`); line.classList.add('recording');
+  $('#fb' + i).innerHTML = `<span class="muted">🔴 ${esc(t('shRec'))}</span>`;
+  if (rs.mrDone && rs.srDone) finishRec();
+}
+function finishRec() {
+  const rs = recS; if (!rs) return;
+  try { rs.sr && rs.srDone === false && rs.sr.stop(); } catch (e) {}
+  if (rs.mr && rs.mr.state !== 'inactive') { try { rs.mr.stop(); } catch (e) { rs.mrDone = true; } }
+  else rs.mrDone = true;
+  if (!rs.sr) rs.srDone = true;
+  maybeDone(rs);
+}
+function maybeDone(rs) { if (rs.mrDone && rs.srDone && !rs.finished) doneRec(rs); }
+function doneRec(rs) {
+  rs.finished = true; lastShadowScore = 100; rs.stream.getTracks().forEach(x => x.stop()); if (recS === rs) recS = null;
+  const line = $(`#shLines .sline[data-i="${rs.i}"]`); if (line) line.classList.remove('recording');
+  const fb = $('#fb' + rs.i); if (!fb || !sh.clip) return;
+  const target = sh.clip.lines[rs.i].de; let html = '';
+  if (rs.chunks.length) { const url = URL.createObjectURL(new Blob(rs.chunks, { type: rs.mr && rs.mr.mimeType || 'audio/webm' })); html += `<div class="muted">${esc(t('shMine'))}</div><audio controls src="${url}"></audio>`; }
+  if (window.SpeechRecognition || window.webkitSpeechRecognition) {
+    const d = diffWords(target, rs.said || ''); lastShadowScore = d.p;
+    html += `<div class="diff">${d.tok.map((w, k) => `<span class="${d.ok[k] ? 'w-ok' : 'w-miss'}">${esc(w)}</span>`).join(' ')}</div>
+      <div><b>${esc(t('shScore', { p: d.p }))}</b></div><div class="muted">${esc(t('shHeard'))} „${esc(rs.said || '–')}“</div>`;
+  } else html += `<div class="muted">${esc(t('shNoSR'))}</div>`;
+  fb.innerHTML = html; award('shadow', lastShadowScore >= 60 ? 10 : 3);
+}
+
+/* =========================================================
+   SHADOWING – video riêng + transcript
+   ========================================================= */
+const vd = { type: null, yt: null, el: null, lines: [], A: null, B: null, iv: null, url: '' };
+const P = {
+  ok: () => (vd.type === 'yt' && vd.yt && vd.yt.getCurrentTime) || (vd.type === 'file' && vd.el),
+  time: () => !P.ok() ? 0 : vd.type === 'yt' ? vd.yt.getCurrentTime() : vd.el.currentTime,
+  seek: s => { if (!P.ok()) return; s = Math.max(0, s); vd.type === 'yt' ? vd.yt.seekTo(s, true) : (vd.el.currentTime = s); },
+  rate: r => { if (!P.ok()) return; vd.type === 'yt' ? vd.yt.setPlaybackRate(r) : (vd.el.playbackRate = r); },
+  toggle: () => { if (!P.ok()) return; if (vd.type === 'yt') (vd.yt.getPlayerState() === 1 ? vd.yt.pauseVideo() : vd.yt.playVideo()); else (vd.el.paused ? vd.el.play() : vd.el.pause()); }
+};
+const ytId = u => { const m = (u || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; };
+function ensureYT() {
+  return new Promise(res => {
+    if (window.YT && YT.Player) { res(true); return; }
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev && prev(); res(true); };
+    if (!document.getElementById('ytapi')) { const s = document.createElement('script'); s.id = 'ytapi'; s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => res(false); document.head.appendChild(s); }
+    setTimeout(() => res(!!(window.YT && YT.Player)), 10000);
+  });
+}
+async function loadYT(url) {
+  const id = ytId(url); if (!id) { toast(t('vdBadUrl')); return; }
+  if (!(await ensureYT())) { toast(t('vdYtFail')); return; }
+  clearVideo(); vd.type = 'yt'; vd.url = url;
+  $('#vdStage').innerHTML = '<div id="ytBox"></div>';
+  vd.yt = new YT.Player('ytBox', { videoId: id, width: '100%', height: '100%', playerVars: { rel: 0, playsinline: 1, cc_lang_pref: 'de', cc_load_policy: 1, hl: 'de' }, events: { onReady: () => P.rate(+$('#vdRate').value) } });
+  startTick();
+}
+function loadFile(f) {
+  clearVideo(); vd.type = 'file'; vd.url = '';
+  const isAudio = f.type.startsWith('audio');
+  const el = document.createElement(isAudio ? 'audio' : 'video'); el.controls = true; el.src = URL.createObjectURL(f); el.playsInline = true;
+  $('#vdStage').innerHTML = ''; $('#vdStage').appendChild(el); vd.el = el; el.playbackRate = +$('#vdRate').value;
+  startTick(); toast(t('vdLoadedFile'));
+}
+function clearVideo() {
+  if (vd.iv) clearInterval(vd.iv);
+  try { vd.yt && vd.yt.destroy && vd.yt.destroy(); } catch (e) {}
+  vd.yt = null; vd.el = null; vd.type = null; vd.A = vd.B = null; updateAB();
+  $('#vdStage').innerHTML = `<p class="muted">${esc(t('vdEmpty'))}</p>`;
+}
+function startTick() {
+  if (vd.iv) clearInterval(vd.iv);
+  vd.iv = setInterval(() => {
+    if (!P.ok()) return;
+    const tm = P.time();
+    if ($('#vdLoop').checked && vd.A != null && vd.B != null && vd.B > vd.A && tm >= vd.B) P.seek(vd.A);
+    let idx = -1; vd.lines.forEach((l, i) => { if (l.ts != null && l.ts <= tm + 0.05) idx = i; });
+    $$('#vdLines .vline').forEach((el, i) => el.classList.toggle('now', i === idx));
+  }, 250);
+}
+const fmt = s => s == null ? '–' : Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function updateAB() { $('#vdAB').textContent = `A: ${fmt(vd.A)}  B: ${fmt(vd.B)}`; }
+function parseTranscript(txt) {
+  return txt.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(s => {
+    const m = s.match(/^\[?(\d{1,2}):(\d{2})(?::(\d{2}))?\]?\s*(.*)$/);
+    if (!m) return { ts: null, text: s };
+    const ts = m[3] != null ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : (+m[1]) * 60 + (+m[2]);
+    return { ts, text: m[4] };
+  });
+}
+function renderLines() {
+  const box = $('#vdLines');
+  box.innerHTML = vd.lines.map((l, i) => `<div class="vline" data-i="${i}"><span class="ts">${l.ts != null ? fmt(l.ts) : '·'}</span><span class="tx">${wordsHtml(l.text)}</span>${l.ts != null ? '<button class="mini" data-loop title="🔁">🔁</button>' : ''}<button class="mini" data-say title="🔊">🔊</button></div>`).join('');
+}
+$('#vdLines').onclick = e => {
+  const row = e.target.closest('.vline'); if (!row) return;
+  const l = vd.lines[+row.dataset.i];
+  if (e.target.closest('[data-say]')) { speak(l.text); return; }
+  if (!P.ok()) { toast(t('vdNeedVideo')); return; }
+  if (l.ts != null) P.seek(l.ts);
+  if (e.target.closest('[data-loop]')) {
+    const nxt = vd.lines.slice(+row.dataset.i + 1).find(x => x.ts != null);
+    vd.A = l.ts; vd.B = nxt ? nxt.ts : l.ts + 6; $('#vdLoop').checked = true; updateAB();
+    if (vd.type === 'yt') vd.yt.playVideo(); else vd.el.play();
+  }
+};
+$('#vdApply').onclick = () => { vd.lines = parseTranscript($('#vdText').value); renderLines(); };
+$('#vdLoadYt').onclick = () => loadYT($('#vdUrl').value.trim());
+$('#vdFile').onchange = e => { const f = e.target.files[0]; if (f) loadFile(f); };
+$('#vdBack').onclick = () => { if (P.ok()) P.seek(P.time() - 5); else toast(t('vdNeedVideo')); };
+$('#vdFwd').onclick = () => { if (P.ok()) P.seek(P.time() + 5); else toast(t('vdNeedVideo')); };
+$('#vdPlay').onclick = () => { if (P.ok()) P.toggle(); else toast(t('vdNeedVideo')); };
+$('#vdRate').onchange = e => P.rate(+e.target.value);
+$('#vdA').onclick = () => { if (!P.ok()) return toast(t('vdNeedVideo')); vd.A = P.time(); updateAB(); };
+$('#vdB').onclick = () => { if (!P.ok()) return toast(t('vdNeedVideo')); vd.B = P.time(); $('#vdLoop').checked = true; updateAB(); };
+$('#vdClr').onclick = () => { vd.A = vd.B = null; $('#vdLoop').checked = false; updateAB(); };
+$('#vdSave').onclick = () => {
+  const list = store.get('vids', []);
+  list.push({ name: $('#vdName').value.trim() || vd.url || 'Video', url: vd.type === 'yt' ? vd.url : '', text: $('#vdText').value });
+  store.set('vids', list); renderSavedVideos(); toast(t('vdSavedOk'));
+};
+function renderSavedVideos() {
+  const list = store.get('vids', []), box = $('#vdSavedList'); box.innerHTML = '';
+  list.forEach((v, i) => {
+    const row = document.createElement('div'); row.className = 'vrow2';
+    row.innerHTML = `<button class="chip">${esc(v.name)}</button><button class="mini" title="${esc(t('vdDel'))}">🗑</button>`;
+    $('.chip', row).onclick = () => { $('#vdText').value = v.text; vd.lines = parseTranscript(v.text); renderLines(); if (v.url) { $('#vdUrl').value = v.url; loadYT(v.url); } };
+    $('.mini', row).onclick = () => { list.splice(i, 1); store.set('vids', list); renderSavedVideos(); };
+    box.appendChild(row);
+  });
+}
+function renderResources() {
+  $('#resList').innerHTML = RESOURCES.map(r => `<div class="res"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ↗</a><div class="muted">${esc(tr(r.d))}</div></div>`).join('');
+}
+
+
+/* =========================================================
+   HỘI THOẠI NHẬP VAI (AI) – tình huống cụ thể, có mục tiêu
+   ========================================================= */
+const aiOn = () => !!store.get('key', '');
+let C = { state: 0, sc: null, p: null, off: null, ai: false, hist: [], busy: false, over: false, goals: [], step: 0 };
+const offlineFor = sc => { const id = OFFLINE_MAP[sc.id]; return id ? SCENARIOS.find(s => s.id === id) : null; };
+
+function renderChatViews() {
+  [0, 1, 2].forEach(i => { $('#chView' + i).hidden = (i !== C.state); });
+  if (C.state === 0) renderPicker();
+  if (C.state === 1) renderBrief();
+  if (C.state === 2) { renderGoals(); chatHead(); }
+}
+function renderPicker() {
+  $('#chKeyNote').hidden = aiOn();
+  const box = $('#scGrid'); box.innerHTML = '';
+  [['alltag', 'chGrpAlltag'], ['arbeit', 'chGrpArbeit']].forEach(([g, k]) => {
+    const h = document.createElement('h3'); h.textContent = t(k); box.appendChild(h);
+    const row = document.createElement('div'); row.className = 'scgrid';
+    SCEN2.filter(s => s.group === g).forEach(s => {
+      const b = document.createElement('button'); b.className = 'sccard'; b.style.setProperty('--c', s.color);
+      b.innerHTML = `<span class="stk">${s.emoji}</span><b>${esc(tr(s.title))}</b><small>${esc(tr(s.sub))}</small>`;
+      b.onclick = () => { C.sc = s; C.state = 1; renderChatViews(); window.scrollTo({ top: 0 }); };
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  });
+}
+function renderBrief() {
+  const s = C.sc, off = offlineFor(s);
+  $('#briefBox').innerHTML = `<div class="brief"><span class="stk big">${s.emoji}</span><h2>${esc(tr(s.title))}</h2>
+    <div class="bline"><b>🎭 ${esc(t('chRole'))}</b><span>${esc(tr(s.role))}</span></div>
+    <div class="bline"><b>🧑 ${esc(t('chPartner'))}</b><span>${esc(tr(s.partner))}</span></div>
+    <div class="bline"><b>🎯 ${esc(t('chGoals'))}</b><ul>${s.goals.map(g => `<li>${esc(tr(g))}</li>`).join('')}</ul></div>
+    <label>${esc(t('chSpeaker'))}<select id="chPers">${PERSONAS.map(p => `<option value="${p.id}" ${p.id === s.persona ? 'selected' : ''}>${p.emoji} ${esc(p.name)} – ${esc(tr(p.tag))}</option>`).join('')}</select></label>
+    <label class="check"><input type="checkbox" id="autoSpeak" checked><span>${esc(t('autoSpeak'))}</span></label>
+    ${!aiOn() && !off ? `<div class="fbbox bad">${esc(t('needKey'))} <button class="btn small" data-go="settings">${esc(t('chToSettings'))}</button></div>` : ''}
+    ${!aiOn() && off ? `<div class="muted">${esc(t('chOffline'))}</div>` : ''}
+    <div class="btnrow"><button class="btn ghost" id="chBack1">${esc(t('chBack'))}</button><button class="btn" id="chGo">${esc(t('chGo'))}</button></div></div>`;
+  $('#chBack1').onclick = () => { C.state = 0; renderChatViews(); };
+  $('#chGo').onclick = startChat;
+  const gb = $('#briefBox [data-go]'); if (gb) gb.onclick = () => go('settings');
+}
+function renderGoals() {
+  $('#chGoals').innerHTML = C.sc.goals.map((g, i) => `<span class="goalchip ${C.goals[i] ? 'ok' : ''}">${C.goals[i] ? '✅' : '⬜'} ${esc(tr(g))}</span>`).join('');
+}
+function chatHead() {
+  $('#chatHead').innerHTML = `<span class="stk">${C.p.emoji}</span><div><b>${esc(C.p.name)}</b><br><small>${esc(tr(C.sc.title))} · ${esc(t(C.ai ? 'chNoteAi' : 'chNoteOff'))}</small></div>`;
+}
+
+/* Chế độ offline: biến đổi lời thoại theo nhân vật */
+function styleText(s, p) {
+  if (p.id === 'huber') {
+    [[/Guten (Morgen|Tag|Abend)/g, 'Grüß Gott'], [/Hallo/g, 'Servus'], [/\bnicht\b/g, 'net'], [/\bIch\b/g, 'I'], [/\bich\b/g, 'i'], [/ein bisschen/g, 'a bisserl'], [/Brötchen/g, 'Semmeln'], [/Auf Wiederhören|Tschüss|Auf Wiedersehen/g, 'Pfiat di'], [/Vielen Dank/g, 'Dankschön'], [/\bist\b/g, 'is']]
+      .forEach(([a, b]) => s = s.replace(a, b));
+    return s.replace(/\?$/, ', gell?');
+  }
+  if (p.id === 'opa') return 'Na ja, ' + s.charAt(0).toLowerCase() + s.slice(1) + ' ...';
+  if (p.id === 'lena') return 'Hihi! ' + s;
+  if (p.id === 'anna') return s.replace(/Guten (Morgen|Tag|Abend)/g, 'Hey').replace(/Vielen Dank/g, 'Danke dir').replace(/\?$/, ', ne?');
+  return s;
+}
+function addMsg(kind, text, speakAs) {
+  const log = $('#chatLog'), d = document.createElement('div');
+  d.className = 'msg ' + kind; d.textContent = text;
+  if (speakAs) { const b = document.createElement('button'); b.className = 'speak'; b.textContent = '🔊'; b.onclick = () => speak(text, speakAs); d.appendChild(b); }
+  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+function setHints(arr) {
+  const h = $('#hints'); h.innerHTML = '';
+  (arr || []).forEach(x => { const c = document.createElement('button'); c.className = 'chip'; c.textContent = x; c.onclick = () => { $('#chatText').value = x; $('#chatText').focus(); }; h.appendChild(c); });
+}
+function botSay(text) { addMsg('bot', text, C.p); if ($('#autoSpeak') && $('#autoSpeak').checked) speak(text, C.p); }
+
+function startChat() {
+  C.p = PERSONAS.find(x => x.id === $('#chPers').value) || PERSONAS[0];
+  C.ai = aiOn(); C.off = offlineFor(C.sc);
+  if (!C.ai && !C.off) { toast(t('needKey')); return; }
+  C.hist = []; C.over = false; C.step = 0; C.busy = false; C.goals = C.sc.goals.map(() => false); C.state = 2;
+  renderChatViews();
+  $('#chatLog').innerHTML = ''; $('#chSummary').hidden = true; $('#chSummary').innerHTML = ''; setHints([]);
+  addMsg('sys', t('chIntro', { s: tr(C.sc.title) }));
+  if (C.ai) {
+    C.hist.push({ role: 'user', content: '(Das Rollenspiel beginnt. Sag deine erste Zeile.)' });
+    C.hist.push({ role: 'assistant', content: JSON.stringify({ reply: C.sc.opener, correction: '', tip: '', goals_done: [], finished: false }) });
+    botSay(C.sc.opener);
+  } else { botSay(styleText(C.off.steps[0].bot, C.p)); setHints(C.off.steps[0].hints); }
+}
+
+function quickCheck(txt) {
+  const tips = [], words = txt.trim().split(/\s+/).filter(Boolean);
+  if (words.length < 3) tips.push(t('tipShort'));
+  if (/\bich (bin|habe) \d+ jahre(?! alt)/i.test(txt)) tips.push(t('tipAge'));
+  if (/\bich mochte\b/i.test(txt)) tips.push(t('tipMoch'));
+  if (/\bich (habe|bin) (kalt|warm|hunger|durst)\b/i.test(txt)) tips.push(t('tipCold'));
+  const U = 'A-Za-zÄÖÜäöüß';
+  allWords().forEach(w => {
+    if (w.art && !w.de.includes(' ')) {
+      const low = w.de.charAt(0).toLowerCase() + w.de.slice(1);
+      if (new RegExp('(^|[^' + U + '])' + low + '(?![' + U + '])').test(txt)) tips.push(t('tipNoun', { w: w.de }));
+    }
+  });
+  if (!/[.!?]$/.test(txt.trim())) tips.push(t('tipPunct'));
+  return tips;
+}
+function userSend() {
+  if (C.busy || C.over) return;
+  const txt = $('#chatText').value.trim(); if (!txt) return;
+  $('#chatText').value = ''; addMsg('user', txt); setHints([]);
+  store.set('chats', store.get('chats', 0) + 1); award('chat', 2);
+  if (C.ai) return aiTurn(txt);
+  const tips = quickCheck(txt);
+  if (tips.length) addMsg('fb', '💡 ' + tips.join('\n💡 '));
+  C.step++;
+  if (C.step < C.off.steps.length) setTimeout(() => { botSay(styleText(C.off.steps[C.step].bot, C.p)); setHints(C.off.steps[C.step].hints); }, 500);
+  else { C.goals = C.goals.map(() => true); renderGoals(); award('chat', 20, { goal: true }); C.over = true; setTimeout(() => addMsg('sys', t('chEnd')), 500); }
+}
+
+/* ----- Chế độ AI ----- */
+function parseJson(raw) { try { return JSON.parse((raw.match(/\{[\s\S]*\}/) || [raw])[0]); } catch (e) { return { reply: raw }; } }
+function levelGoal() {
+  const prof = store.get('profile', { goal: 'all' });
+  return prof.goal === 'arbeit' ? 'Jobsuche in Deutschland' : prof.goal === 'alltag' ? 'Alltag in Deutschland' : 'Alltag und Jobsuche in Deutschland';
+}
+function systemPrompt() {
+  const tipLang = lang === 'vi' ? 'auf Vietnamesisch' : 'in sehr einfachem Deutsch (A2/B1)';
+  return `Du führst ein Rollenspiel für eine Deutschlernende/einen Deutschlernenden (Niveau B1, Muttersprache Vietnamesisch). Lernziel: ${levelGoal()}.
+Deine Rolle: ${C.p.name} – ${C.p.style}.
+Szenario: ${C.sc.ai}
+Rolle der lernenden Person: ${C.sc.role.de}
+Anrede: Du sprichst die lernende Person mit „${C.sc.form}“ an.
+Ziele der lernenden Person (nummeriert):
+${C.sc.goals.map((g, i) => (i + 1) + '. ' + g.de).join('\n')}
+Regeln:
+- Bleibe immer in der Rolle. Sprich nur Deutsch (passend zu Alter/Dialekt), 1–3 kurze Sätze, auf B1-Niveau verständlich.
+- Führe das Gespräch so, dass die Ziele natürlich erreicht werden können. Stelle meistens eine Rückfrage.
+- Sobald alle Ziele erreicht sind, verabschiede dich natürlich und setze "finished" auf true.
+- Korrigiere NICHT im Feld "reply".
+Antworte AUSSCHLIESSLICH als JSON, ohne weiteren Text:
+{"reply":"deine Antwort in der Rolle","correction":"korrigierte Version des letzten Satzes der lernenden Person, leer wenn fehlerfrei","tip":"max. 2 Sätze ${tipLang}: wichtigster Fehler oder nützlicher Ausdruck, leer wenn nichts nötig","goals_done":[Nummern aller bisher erreichten Ziele],"finished":false}`;
+}
+async function callAI(messages, system, maxTokens = 600) {
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': store.get('key', ''), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: store.get('model', 'claude-sonnet-5-5'), max_tokens: maxTokens, system, messages })
+  });
+  if (!r.ok) throw new Error((await r.text()).slice(0, 300));
+  const d = await r.json();
+  return (d.content || []).map(c => c.text || '').join('');
+}
+async function aiTurn(txt) {
+  C.busy = true; const wait = addMsg('sys', t('chWait'));
+  C.hist.push({ role: 'user', content: txt });
+  try {
+    const raw = await callAI(C.hist, systemPrompt());
+    C.hist.push({ role: 'assistant', content: raw });
+    const o = parseJson(raw); wait.remove();
+    if (o.correction || o.tip) addMsg('fb', (o.correction ? '✅ ' + o.correction + '\n' : '') + (o.tip ? '💡 ' + o.tip : ''));
+    if (Array.isArray(o.goals_done)) {
+      o.goals_done.forEach(n => { const i = (+n) - 1; if (i >= 0 && i < C.goals.length && !C.goals[i]) { C.goals[i] = true; award('chat', 15, { goal: true }); addMsg('sys', t('chGoalDone', { g: tr(C.sc.goals[i]) })); } });
+      renderGoals();
+    }
+    botSay(o.reply || raw);
+    if (o.finished) { C.over = true; award('chat', 20); confetti(); aiSummary(); }
+  } catch (e) {
+    wait.remove(); C.hist.pop(); addMsg('sys', t('chErr', { e: e.message }));
+  }
+  C.busy = false;
+}
+async function aiHelp() {
+  if (!C.ai) { if (C.off) setHints(C.off.steps[Math.min(C.step, C.off.steps.length - 1)].hints); return; }
+  if (C.busy || C.over) return;
+  C.busy = true; const wait = addMsg('sys', t('chWait'));
+  try {
+    const msgs = C.hist.slice(-6); while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+    msgs.push({ role: 'user', content: '(Hilfe: Gib drei kurze mögliche Antworten für die lernende Person auf B1-Niveau.)' });
+    const sys = systemPrompt() + '\nAUSNAHME für diese Anfrage: Antworte NUR als JSON {"suggestions":["…","…","…"]} mit deutschen Antworten der lernenden Person.';
+    const o = parseJson(await callAI(msgs, sys, 300)); wait.remove();
+    if (Array.isArray(o.suggestions) && o.suggestions.length) setHints(o.suggestions.slice(0, 3)); else toast(t('chHelpNone'));
+  } catch (e) { wait.remove(); addMsg('sys', t('chErr', { e: e.message })); }
+  C.busy = false;
+}
+async function aiSummary() {
+  if (!C.ai) { C.over = true; addMsg('sys', t('chEnd')); return; }
+  if (C.busy && !C.over) return;
+  C.over = true; C.busy = true;
+  const box = $('#chSummary'); box.hidden = false; box.textContent = t('chWait');
+  try {
+    const msgs = C.hist.concat([{ role: 'user', content: '(Das Rollenspiel ist zu Ende. Bitte gib jetzt das Feedback.)' }]);
+    const sys = `Du bist Deutschlehrer/in. Analysiere das Rollenspiel (Lernende/r: B1, Muttersprache Vietnamesisch). Schreibe in ${lang === 'vi' ? 'Vietnamesisch (deutsche Beispielsätze bleiben Deutsch)' : 'sehr einfachem Deutsch'}, ohne JSON, ohne Markdown-Sterne, kurz:
+✅ Stärken (2 Punkte)
+❌ Wichtigste Fehler (bis zu 3, jeweils „falsch → richtig“)
+📌 5 nützliche Wendungen für diese Situation
+⭐ Gesamtnote 1–5 Sterne`;
+    const raw = await callAI(msgs, sys, 900);
+    box.innerHTML = `<h3>${esc(t('chSummary'))}</h3><div style="white-space:pre-wrap">${esc(raw)}</div>`;
+  } catch (e) { box.textContent = t('chErr', { e: e.message }); }
+  C.busy = false;
+}
+$('#sendBtn').onclick = userSend;
+$('#chatText').onkeydown = e => { if (e.key === 'Enter') userSend(); };
+$('#chHelp').onclick = aiHelp;
+$('#chEnd').onclick = () => { if (C.over) return; if (C.ai) aiSummary(); else { C.over = true; addMsg('sys', t('chEnd')); } };
+$('#chBack2').onclick = () => { stopSpeech(); C.state = 0; renderChatViews(); };
+
+/* =========================================================
+   CÀI ĐẶT
+   ========================================================= */
+function renderSettings() {
+  const prof = store.get('profile', { name: '' });
+  $('#pName').value = prof.name || '';
+  $('#apiKey').value = store.get('key', ''); $('#apiModel').value = store.get('model', 'claude-sonnet-5-5');
+  $('#okey').value = store.get('okey', ''); $('#cloudOn').checked = !!store.get('cloudOn', false);
+  $('#rateMul').value = store.get('rateMul', 1);
+  const box = $('#voiceList'), vs = deVoices();
+  if (!vs.length) { box.innerHTML = `<p class="muted">${esc(t('noVoices'))}</p>`; return; }
+  box.innerHTML = '';
+  PERSONAS.forEach(p => {
+    const cur = pickVoice(p), row = document.createElement('div'); row.className = 'vrow';
+    row.innerHTML = `<b><span class="stk sm">${p.emoji}</span> ${esc(p.name)}</b>
+      <select>${vs.map(v => `<option value="${esc(v.voiceURI)}" ${cur && cur.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>
+      <button class="btn ghost small">${esc(t('tryV'))}</button>`;
+    const sel = $('select', row);
+    sel.onchange = () => store.set('voice_' + p.id, sel.value);
+    $('button', row).onclick = () => { store.set('voice_' + p.id, sel.value); speak('Hallo, ich bin ' + p.name + '. Wie geht es Ihnen heute?', p); };
+    box.appendChild(row);
+  });
+}
+$('#pSave').onclick = () => { const prof = store.get('profile', {}); prof.name = $('#pName').value.trim(); store.set('profile', prof); toast(t('saved')); renderHome(); };
+$('#saveKey').onclick = () => { store.set('key', $('#apiKey').value.trim()); store.set('model', $('#apiModel').value.trim() || 'claude-sonnet-5-5'); toast(t('saved')); };
+$('#clearKey').onclick = () => { store.set('key', ''); $('#apiKey').value = ''; toast(t('keyDel')); };
+$('#saveCloud').onclick = () => { store.set('okey', $('#okey').value.trim()); store.set('cloudOn', $('#cloudOn').checked); toast(t('saved')); };
+$('#rateMul').oninput = e => store.set('rateMul', +e.target.value);
+$('#resetAll').onclick = () => {
+  if (!confirm(t('resetAsk'))) return;
+  Object.keys(localStorage).filter(k => k.startsWith('dl_')).forEach(k => localStorage.removeItem(k));
+  location.reload();
+};
+$('#chKeyBtn').onclick = () => go('settings');
+
+/* =========================================================
+   ÁP DỤNG NGÔN NGỮ + KHỞI ĐỘNG
+   ========================================================= */
+function applyLang() {
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $$('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  $('#guideBox').innerHTML = t('guideHtml');
+  renderHome(); renderWCats();
+  if (W.cur) { if (W.done) finishWordRedraw(); else keepAndRender(); }
+  renderChatViews();
+  renderClipList(); renderClipPanel(); renderResources(); renderSavedVideos(); renderLines(); updateAB();
+  renderTestHistory();
+  if (T && !$('#testRun').hidden && T.items[T.i] && !T.items[T.i].done && $('#testRun .q')) renderQuestion();
+  if ($('#tab-settings').classList.contains('active')) renderSettings();
+  if (!vd.type) $('#vdStage').innerHTML = `<p class="muted">${esc(t('vdEmpty'))}</p>`;
+  updateHud();
+}
+function finishWordRedraw() { /* giữ nguyên màn đáp án; chỉ đổi ngôn ngữ ở lần sau */ }
+$$('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); applyLang(); });
+
+checkDecay();
+applyLang();
+if (!W.cur) { /* tải hàng đợi từ khi vào tab Wörter */ }
+
+
+</script>
+</body>
+</html>
